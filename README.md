@@ -5,8 +5,8 @@ Pulls financial-statement numbers out of real 10-K annual reports (PDFs of 77–
 Every step is scored against an answer key the pipeline never sees: the SEC's own **XBRL** data
 for the same filing.
 
-The point of the project is the measurement, not just the pipeline: a dumb baseline for every
-component, a dev set to tune on, and held-out sets scored **once** with the pipeline frozen.
+How it's measured: each part has a dumb baseline, I tuned on a dev set, and the held-out sets were
+scored once with the pipeline frozen.
 
 ## Results
 
@@ -39,9 +39,11 @@ page-bounded chunks.
 | Hand-built dense + ranker | 87.1% | 21 | 14 |
 | **LlamaIndex + ranker** | **93.0%** | 10 | 7 |
 
-Why LlamaIndex won: `li_ours` (my chunks loaded into LlamaIndex) scores *exactly* the same as the
-hand-built pipeline, so the gain is LlamaIndex's larger, roughly page-sized default chunks, not
-the framework itself.
+"Correct" means exact or right at the printed precision ($5.8B for 5,787M). Exact alone: 83.4% and 91.5%.
+The LlamaIndex build uses its own page-sized chunks, not the 25,552-chunk index above.
+
+Why LlamaIndex won: when I loaded my own chunks into LlamaIndex (`li_ours`), it scored exactly the
+same as my hand-built pipeline. So the gain came from its bigger, roughly page-sized default chunks.
 
 Total cloud cost for the whole project: about $10. About $0.003 per question answered.
 
@@ -51,7 +53,7 @@ Total cloud cost for the whole project: about $10. About $0.003 per question ans
 10-K HTML ──headless Chrome──▶ PDF          XBRL companyfacts ──▶ answer key (scoring only)
                                 │
               route.py: find statement pages for free (pypdf text layer)
-                                │  112 of 3,741 pages, ~97% less Document AI spend
+                                │  first 20 filings: 112 of 3,741 pages sent on
               parse.py: Document AI Layout Parser on those pages only
                                 │
               extract.py: Gemini copies the printed value, scale, page and row;
@@ -60,17 +62,17 @@ Total cloud cost for the whole project: about $10. About $0.003 per question ans
               score.py: compare to XBRL, plus a keyword baseline
 ```
 
-The LLM only reads and copies. Everything that can be checked deterministically is done in code:
+Gemini's job is to copy the number it sees. Anything that can be checked in code is checked in code:
 
-- **Grounding** — the value must appear on the page Gemini cited.
-- **Accounting identities** — assets = liabilities + equity (within 3%), EPS sign matches net income.
-- **Column check** — the value's column is re-read from the PDF text layer. Layout Parser can
-  merge adjacent year columns and scramble their order; Gemini then reports the year it was asked
-  for while copying the wrong one. This was the biggest single error on the holdout set, and it
-  passes every consistency check because all the numbers share the wrong column.
-- **Scale** (thousands vs millions) is read from the page, not guessed.
-- **Noncontrolling interest** is detected by line order so totals that include it are not taken
-  as the parent's figure.
+- Grounding: the value has to appear on the page Gemini cited.
+- Accounting: assets = liabilities + equity (within 3%), and the EPS sign matches net income.
+- Columns: the value's column is re-read from the PDF text layer. Layout Parser sometimes merges two
+  year columns and scrambles their order, and Gemini then reports the year it was asked for while
+  copying the other one. That was the biggest single error on the holdout set, and no consistency
+  check catches it, because every number on the page comes from the same wrong column.
+- Scale (thousands vs millions) is read off the page.
+- Noncontrolling interest is detected by line order, so totals that include it aren't taken as the
+  parent company's figure.
 
 A failed check routes the value to a review queue instead of returning it.
 
@@ -80,13 +82,13 @@ verifies the quote is on that page and contains the number, or the answer is fla
 
 ## What the checks still miss
 
-- **Entity errors.** For Citi, the router picked "Condensed Parent Company Only" statements: the
-  wrong entity, but internally consistent numbers, so no consistency check fires.
-- **Neighbouring concepts.** Most wrong RAG answers are real quotes for the *adjacent* concept
-  (dividends declared vs paid, buybacks from the equity statement vs the cash-flow statement).
-  The citation check verifies the quote exists, not that it is the right concept.
-- Checks only catch what they were designed for. Both of these need a new check and a fresh,
-  unseen set to score it on; the holdout and third sets are now spent.
+- Wrong entity. For Citi, the router picked the "Condensed Parent Company Only" statements. Wrong
+  company, but the numbers agree with each other, so no check fires.
+- The concept next door. Most wrong RAG answers quote something real, just for the neighbouring
+  concept: dividends declared instead of paid, or buybacks from the equity statement instead of the
+  cash-flow statement. The citation check confirms the quote exists. It doesn't know it's the wrong one.
+- Fixing either needs a new check and a fresh set of companies to score it on. The holdout and third
+  sets are used up.
 
 ## Files
 
@@ -135,4 +137,5 @@ systems. SEC requests use a generic User-Agent; set your own contact address the
 Python · Google Document AI (Layout Parser) · Gemini 2.5 Flash · Vertex AI text embeddings ·
 Vertex AI Ranking API · BigQuery vector search · LlamaIndex · FastAPI · pypdf · rank-bm25
 
-Built with [Claude Code](https://claude.com/claude-code) as a coding partner. MIT licensed.
+Claude Code wrote most of the code. I wrote the specs, designed the evals and checks, and reviewed the
+changes. MIT licensed.
