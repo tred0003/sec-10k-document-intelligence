@@ -11,6 +11,7 @@ import io
 import json
 import os
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 from google.api_core.client_options import ClientOptions
@@ -22,16 +23,19 @@ LOCATION = "us"
 PROCESSOR_NAME = "sec-statements-layout"
 DATA = Path(__file__).parent / "data"
 
-client = documentai.DocumentProcessorServiceClient(
-    client_options=ClientOptions(api_endpoint=f"{LOCATION}-documentai.googleapis.com"))
+@lru_cache(maxsize=None)
+def client():
+    # Created on first use, so importing this module needs no credentials (tests, --recheck).
+    return documentai.DocumentProcessorServiceClient(
+        client_options=ClientOptions(api_endpoint=f"{LOCATION}-documentai.googleapis.com"))
 
 
 def get_processor():
-    parent = client.common_location_path(PROJECT, LOCATION)
-    for p in client.list_processors(parent=parent):
+    parent = client().common_location_path(PROJECT, LOCATION)
+    for p in client().list_processors(parent=parent):
         if p.display_name == PROCESSOR_NAME:
             return p.name
-    created = client.create_processor(parent=parent, processor=documentai.Processor(
+    created = client().create_processor(parent=parent, processor=documentai.Processor(
         display_name=PROCESSOR_NAME, type_="LAYOUT_PARSER_PROCESSOR"))
     print(f"created processor {created.name}")
     return created.name
@@ -57,7 +61,7 @@ def parse(ticker, processor):
     if not source_pages:
         print(f"{ticker}: no statement pages routed, skipping")
         return
-    result = client.process_document(request=documentai.ProcessRequest(
+    result = client().process_document(request=documentai.ProcessRequest(
         name=processor,
         raw_document=documentai.RawDocument(content=pdf_bytes, mime_type="application/pdf"),
         process_options=documentai.ProcessOptions(layout_config=documentai.ProcessOptions.LayoutConfig(

@@ -105,6 +105,14 @@ verifies the quote is on that page and contains the number, or the answer is fla
 | `llamaindex_rag.py` | The same Q&A rebuilt in LlamaIndex, scored on the same questions |
 | `app.py`, `web/` | Local web page: extracted vs official numbers, ask a question, open the cited PDF page |
 | `results/` | Every score and report quoted above |
+| `tests/` | Offline tests of the checks and scoring rules |
+
+## Tests
+
+`pytest` runs 27 offline tests of the code around the model: the column check (a whole prior-year
+column that still balances), grounding, the accounting identities, scale, noncontrolling interest,
+the RAG quote check and the scoring rules. They need no Google credentials and run on every push.
+I checked that they bite: turning off the column check or the quote check fails them.
 
 ## Running it
 

@@ -36,8 +36,15 @@ RANK_MODEL = "semantic-ranker-default-005"   # same ranker as the nfl-dfs news s
 FETCH = 50
 DATA = Path(__file__).parent / "data"
 
-genai_client = genai.Client(vertexai=True, project=PROJECT, location="us-central1")
-bq = bigquery.Client(project=PROJECT)
+# Clients are created on first use, so importing this module needs no credentials.
+@lru_cache(maxsize=None)
+def genai_client():
+    return genai.Client(vertexai=True, project=PROJECT, location="us-central1")
+
+
+@lru_cache(maxsize=None)
+def bq():
+    return bigquery.Client(project=PROJECT)
 
 SEARCH_SQL = f"""
 SELECT base.chunk_id, base.page, base.text, distance
@@ -70,10 +77,10 @@ def bm25(question, ticker, k=FETCH):
 
 
 def dense(question, ticker, k=FETCH):
-    vec = genai_client.models.embed_content(
+    vec = genai_client().models.embed_content(
         model=EMBED_MODEL, contents=[question],
         config=types.EmbedContentConfig(task_type="RETRIEVAL_QUERY")).embeddings[0].values
-    job = bq.query(SEARCH_SQL, job_config=bigquery.QueryJobConfig(query_parameters=[
+    job = bq().query(SEARCH_SQL, job_config=bigquery.QueryJobConfig(query_parameters=[
         bigquery.ScalarQueryParameter("ticker", "STRING", ticker),
         bigquery.ScalarQueryParameter("k", "INT64", k),
         bigquery.ArrayQueryParameter("q", "FLOAT64", list(vec))]))
@@ -84,12 +91,14 @@ class Ranker:
     """Vertex AI Ranking API (Discovery Engine), as in nfl-dfs gameday_agent/archive.py."""
 
     def __init__(self):
-        self.creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        self.creds = None   # fetched on first use, so importing rag needs no credentials
         self.req = google.auth.transport.requests.Request()
         self.url = (f"https://discoveryengine.googleapis.com/v1/projects/{PROJECT}/"
                     "locations/global/rankingConfigs/default_ranking_config:rank")
 
     def order(self, question, rows):
+        if self.creds is None:
+            self.creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
         if not self.creds.valid:
             self.creds.refresh(self.req)
         r = requests.post(self.url, timeout=30, json={
@@ -156,7 +165,7 @@ def answer(question, ticker, company, mode="hybrid_rank", k=8):
 def answer_from(question, company, hits):
     """The answer step on chunks already retrieved (the web page shows them too)."""
     excerpts = "\n\n".join(f"[page {h['page']}]\n{h['text']}" for h in hits)
-    resp = genai_client.models.generate_content(
+    resp = genai_client().models.generate_content(
         model=MODEL, contents=PROMPT.format(company=company, question=question, excerpts=excerpts),
         config=types.GenerateContentConfig(temperature=0, response_mime_type="application/json",
                                            response_schema=Answer))
