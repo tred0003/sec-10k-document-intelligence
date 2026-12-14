@@ -12,3 +12,9 @@ google-auth
 llama-index-core==0.14.25
 llama-index-embeddings-google-genai==0.6.0
 llama-index-llms-google-genai==0.11.3
+langgraph==1.2.25
+langchain-core==1.8.5
+langchain-google-genai==4.4.3
+scikit-learn==1.9.0
+xgboost==3.4.1
+joblib==1.5.3

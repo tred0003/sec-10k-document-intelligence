@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC Doc-Intel · Agents vs Pipeline</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #667085; --line: #e3e6eb;
+  --accent: #2456c9; --good: #137a3d; --goodbg: #e6f4ea; --bad: #b42318; --badbg: #fdecea;
+  --warn: #9a5b00; --warnbg: #fff4e0; --calc: #6b3fa0; --calcbg: #f3ecfb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+header { padding: 12px 20px; background: var(--card); border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; }
+header span, header a { color: var(--muted); font-size: 13px; }
+#budget { margin-left: auto; }
+main { max-width: 1280px; margin: 0 auto; padding: 16px 20px 40px; }
+.ask { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.ask textarea { width: 100%; min-height: 64px; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; resize: vertical; }
+.row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; max-width: 100%; flex: 1; min-width: 260px; }
+button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 7px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: #eef2f8; cursor: pointer; border: 1px solid var(--line); }
+.chip:hover { background: #e2e9f7; }
+.hint { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+.official { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f4f6fb; border: 1px dashed #c8d0e0; font-size: 13px; display: none; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+main { max-width: 1600px; }
+@media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 160px; }
+.col h2 { margin: 0 0 2px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+.col .what { color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+.live { font-size: 12px; color: var(--accent); font-weight: 600; }
+.step { border-left: 3px solid var(--line); padding: 5px 0 5px 10px; margin: 6px 0; font-size: 13px; animation: in .25s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
+.step .k { font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.step.search { border-color: var(--accent); }
+.step.calc { border-color: var(--calc); background: var(--calcbg); border-radius: 0 6px 6px 0; }
+.step.read { border-color: #0e7c86; }
+.step.model { border-color: #c0c6d0; color: #444; font-style: italic; }
+.step.err { border-color: var(--bad); background: var(--badbg); border-radius: 0 6px 6px 0; }
+.step.route { border-color: #0e7c86; background: #eef8f8; border-radius: 0 6px 6px 0; }
+.step.review { border-color: #7a4fc0; background: #f5f0fc; border-radius: 0 6px 6px 0; }
+.step.review.fail { border-color: var(--bad); background: var(--badbg); }
+code { font: 12.5px Consolas, monospace; background: #f1f2f5; padding: 1px 4px; border-radius: 4px; }
+details { margin-top: 3px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+.psg { font-size: 12px; color: #444; background: #fafbfc; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin: 4px 0; }
+.answer { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #f7f9fe; border: 1px solid #d5def3; }
+.answer .num { font-size: 20px; font-weight: 700; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+.good { background: var(--goodbg); color: var(--good); }
+.bad { background: var(--badbg); color: var(--bad); }
+.warn { background: var(--warnbg); color: var(--warn); }
+.stats { margin-top: 8px; font-size: 12px; color: var(--muted); }
+a.cite { color: var(--accent); text-decoration: none; font-weight: 600; }
+a.cite:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agents vs Pipeline</h1>
+  <span>multi-step questions over 60 companies' latest 10-K filings</span>
+  <a href="/">← single-company page</a>
+  <a href="/chat">chat with follow-ups →</a>
+  <span id="budget">…</span>
+</header>
+<main>
+  <div class="ask">
+    <textarea id="q" placeholder="Ask anything about these filings, e.g. Which had the higher net margin, Apple or Microsoft, and by how many points?"></textarea>
+    <div class="row">
+      <select id="pick"><option value="">— or pick a test question (graded against the official XBRL answer) —</option></select>
+      <label title="After the LangGraph agent submits, Gemini 2.5 Pro checks the answer against the evidence; below 8/10 the agent revises (at most twice)"><input type="checkbox" id="review"> reviewer</label>
+      <button id="go">Run all four</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="hint">The agent decides its own searches and does math with a calculator. The pipeline searches once per company it can spot in the question, then answers in one call. Questions you type yourself aren't graded; open the cited pages to check them.</div>
+    <div class="official" id="official"></div>
+  </div>
+
+  <div class="cols">
+    <div class="col" id="agent">
+      <h2>Agent, hand-built <span class="live" id="agent-live"></span></h2>
+      <div class="what">Gemini 2.5 Flash · tools: search_filing, read_page, calculator · up to <span id="maxcalls">10</span> tool calls</div>
+      <div class="body"><div class="empty">Waiting for a question.</div></div>
+    </div>
+    <div class="col" id="langgraph">
+      <h2>Agent in LangGraph <span class="live" id="langgraph-live"></span></h2>
+      <div class="what">same model, prompt and caps, plus a <b>stock_price</b> tool (Yahoo Finance) · the loop is a LangGraph StateGraph (agent → tools → agent … → finish) with LangChain's Gemini model · <b>reviewer</b>: Gemini 2.5 Pro scores each submitted answer 1-10 against the evidence; under 8 the agent revises, at most twice. Off by default: on 32 test questions it fixed none and broke 2</div>
+      <div class="body"><div class="empty">Waiting for a question.</div></div>
+    </div>
+    <div class="col" id="routed">
+      <h2>Routed <span class="live" id="routed-live"></span></h2>
+      <div class="what">a trained classifier (XGBoost, ~1 ms) picks the cheapest path: <b>code</b> (the 9 extracted numbers + Python math, $0), <b>light</b> (one search + Gemini 2.5 Flash, thinking off) or the <b>agent</b>. Cheap paths hand up to the agent when unsure.</div>
+      <div class="body"><div class="empty">Waiting for a question.</div></div>
+    </div>
+    <div class="col" id="pipeline">
+      <h2>Pipeline <span class="live" id="pipeline-live"></span></h2>
+      <div class="what">one search per company (vector search + re-ranker, top 6), then one Gemini 2.5 Flash call</div>
+      <div class="body"><div class="empty">Waiting for a question.</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KINDS = {ratio: "One company, a ratio", yoy: "One company, change vs last year",
+               pair_amt: "Two companies, who spent more", pair_ratio: "Two companies, compare margins"};
+const OWN = ["Which had the higher net profit margin, Apple or Microsoft, and by how many percentage points?",
+             "How much did Nike's revenue change from the prior year, in percent?",
+             "Did Costco or Target have more cash at the end of its fiscal year, and how much more?",
+             "What share of Amazon's revenue was operating income?"];
+let running = 0, current = {};
+
+function cites(text) {   // [KO p.88] -> link that opens the PDF at that page
+  return esc(text).replace(/\[([^\]]*\bp\.?\s*\d+[^\]]*)\]/g, (m, inner) =>
+    "[" + inner.replace(/\b([A-Z]{1,5})\s+p\.?\s*(\d+)/g,
+      (r, t, p) => `<a class="cite" target="_blank" href="/pdf/${t}#page=${p}">${t} p.${p}</a>`) + "]");
+}
+function fmt(n, unit) {
+  if (n === null || n === undefined) return "—";
+  const v = Number(n);
+  if (unit === "percent") return v.toFixed(2) + "%";
+  if (unit === "points") return v.toFixed(2) + " pts";
+  if (unit === "usd_millions") return "$" + v.toLocaleString(undefined, {maximumFractionDigits: 1}) + "M";
+  return v.toLocaleString(undefined, {maximumFractionDigits: 4});
+}
+async function status() {
+  const s = await (await fetch("/api/mh/status")).json();
+  $("#budget").textContent = `spent today $${s.spent_today.toFixed(3)} of $${s.daily_cap.toFixed(2)} cap`;
+  $("#maxcalls").textContent = s.max_tool_calls;
+}
+async function init() {
+  const qs = await (await fetch("/api/mh/questions")).json();
+  const groups = {};
+  qs.forEach(q => (groups[q.kind] ||= []).push(q));
+  for (const [k, list] of Object.entries(groups)) {
+    const g = document.createElement("optgroup"); g.label = KINDS[k] || k;
+    list.forEach(q => { const o = document.createElement("option"); o.value = q.id; o.textContent = q.question; o.dataset.q = q.question; g.appendChild(o); });
+    $("#pick").appendChild(g);
+  }
+  OWN.forEach(t => { const c = document.createElement("span"); c.className = "chip"; c.textContent = t;
+    c.onclick = () => { $("#q").value = t; $("#pick").value = ""; }; $("#chips").appendChild(c); });
+  $("#pick").onchange = e => { const o = e.target.selectedOptions[0]; if (o.value) $("#q").value = o.dataset.q; };
+  $("#q").oninput = () => { const o = $("#pick").selectedOptions[0]; if (o && o.value && o.dataset.q !== $("#q").value) $("#pick").value = ""; };
+  $("#go").onclick = runBoth;
+  $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) runBoth(); });
+  status();
+}
+
+function add(design, html, cls = "") {
+  const d = document.createElement("div"); d.className = "step " + cls; d.innerHTML = html;
+  $(`#${design} .body`).appendChild(d);
+}
+function priceLine(r) {   // the stock_price tool's summary, one line
+  const sign = v => (v > 0 ? "+" : "") + v + "%";
+  return `${esc(r.ticker)} $${r.start.close} (${r.start.date}) → $${r.end.close} (${r.end.date}): <b>${sign(r.change_pct)}</b>
+    · ${esc(r.benchmark.name)} ${sign(r.benchmark.change_pct)} · ${r.vs_benchmark_pts > 0 ? "beat" : "trailed"} it by ${Math.abs(r.vs_benchmark_pts)} pts
+    <small>(Yahoo Finance; 10-K filed ${esc(r["10k_filed"])})</small>`;
+}
+function render(design, ev) {
+  const t = ev.type;
+  if (t === "start") return;
+  if (t === "model") return add(design, `<span class="k">thinking out loud</span><br>${cites(ev.text)}`, "model");
+  if (t === "retrieve") return add(design, `<span class="k">search · ${esc(ev.ticker)}</span> whole question → pages ${ev.pages.map(p => `<a class="cite" target="_blank" href="/pdf/${ev.ticker}#page=${p}">${p}</a>`).join(", ")} <small>(${ev.seconds}s)</small>`, "search");
+  if (t === "tool_call") {
+    const a = ev.args || {};
+    const label = ev.tool === "search_filing" ? `search · ${esc(a.ticker)}` : ev.tool === "read_page" ? `read page · ${esc(a.ticker)} p.${esc(a.page)}`
+      : ev.tool === "stock_price" ? `stock price · ${esc(a.ticker)}` : "calculator";
+    const body = ev.tool === "search_filing" ? `“${esc(a.query)}”` : ev.tool === "calculator" ? `<code>${esc(a.expression)}</code>`
+      : ev.tool === "stock_price" ? `${esc(a.start_date || "10-K filing date")} → ${esc(a.end_date || "today")}` : "";
+    const cls = ev.tool === "calculator" || ev.tool === "stock_price" ? "calc" : ev.tool === "read_page" ? "read" : "search";
+    current[design + ev.n] = document.createElement("div");
+    add(design, `<span class="k">#${ev.n} ${label}</span> ${body} <span class="res" id="${design}-r${ev.n}">…</span>`, cls);
+    return;
+  }
+  if (t === "tool_result") {
+    const el = document.getElementById(`${design}-r${ev.n}`); if (!el) return;
+    if (ev.error) { el.innerHTML = `<span class="badge bad">${esc(ev.error)}</span>`; return; }
+    if (ev.tool === "calculator") { el.innerHTML = `= <b>${Number(ev.result).toLocaleString(undefined, {maximumFractionDigits: 4})}</b>`; return; }
+    if (ev.tool === "stock_price") { el.innerHTML = `→ ${priceLine(ev.result)}`; return; }
+    const tick = (document.getElementById(`${design}-r${ev.n}`).previousSibling?.textContent || "").match(/·\s*([A-Z]+)/)?.[1] || "";
+    el.innerHTML = `→ pages ${ev.result.map(r => r.page).join(", ")} <small>(${ev.seconds}s)</small>
+      <details><summary>show passages</summary>${ev.result.map(r => `<div class="psg"><b>p.${r.page}</b> ${esc(r.text)}</div>`).join("")}</details>`;
+    return;
+  }
+  if (t === "answer") {
+    let badge = "";
+    if (ev.grade) badge = `<span class="badge ${ev.grade.correct ? "good" : "bad"}">${ev.grade.correct ? "correct" : "wrong"}</span>`;
+    const flags = (ev.flags || []).map(f => `<span class="badge warn">${esc(f)}</span>`).join(" ");
+    const why = ev.grade && !ev.grade.correct ? `<div class="stats">${esc(ev.grade.why)}</div>` : "";
+    const win = (ev.winner_ticker ? ` · winner <b>${esc(ev.winner_ticker)}</b>` : "") + (ev.route ? ` · answered by <b>${esc(ev.route)}</b>` : "");
+    const d = document.createElement("div"); d.className = "answer";
+    d.innerHTML = `<div><span class="num">${fmt(ev.answer_number, ev.unit)}</span>${win} ${badge}</div>
+      <div style="margin-top:6px">${cites(ev.answer_text)}</div>${why}${flags ? `<div style="margin-top:6px">${flags}</div>` : ""}`;
+    $(`#${design} .body`).appendChild(d);
+    if (ev.official) showOfficial(ev.official);
+    return;
+  }
+  if (t === "route") {
+    const pr = Object.entries(ev.probs || {}).map(([k, v]) => `${k} ${(v * 100).toFixed(0)}%`).join(" · ");
+    return add(design, `<span class="k">router</span> → <b>${esc(ev.route)}</b> <small>(${pr}; ${ev.ms} ms)</small>`, "route");
+  }
+  if (t === "escalate") return add(design, `<span class="k">handed up</span> ${esc(ev.from)} → <b>${esc(ev.to || "none")}</b>: ${esc(ev.why)}`, "route");
+  if (t === "review") {
+    const verdict = ev.score == null ? "review failed, answer shown unreviewed" : ev.passed ? "passed" : ev.revise ? "sent back to revise" : "still failing, revisions used up";
+    let h = `<span class="k">review ${ev.revision ? "#" + (ev.revision + 1) : ""} · ${esc(ev.model)}</span> <b>${ev.score ?? "?"}/10</b> ${verdict} <small>($${(ev.usd || 0).toFixed(4)})</small>`;
+    if (!ev.passed && ev.draft_text) h += `<div class="stats">draft: ${cites(ev.draft_text)}</div>`;
+    if ((ev.problems || []).length) h += `<ul style="margin:4px 0 0 16px;padding:0">${ev.problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+    if (ev.feedback) h += `<div><i>${esc(ev.feedback)}</i></div>`;
+    return add(design, h, ev.passed ? "review" : "review fail");
+  }
+  if (t === "error") return add(design, `<span class="k">error</span> ${esc(ev.error)}`, "err");
+  if (t === "done") {
+    const parts = [];
+    if (ev.seconds !== undefined) parts.push(`${ev.seconds}s`);
+    if (ev.tool_calls !== undefined) parts.push(`${ev.tool_calls} tool calls`);
+    if (ev.tokens_in !== undefined) parts.push(`${ev.tokens_in.toLocaleString()} tokens in / ${ev.tokens_out.toLocaleString()} out`);
+    if (ev.usd !== undefined) parts.push(`$${ev.usd.toFixed(4)}`);
+    const s = document.createElement("div"); s.className = "stats"; s.textContent = parts.join(" · ");
+    $(`#${design} .body`).appendChild(s);
+  }
+}
+function showOfficial(o) {
+  const inputs = Object.entries(o.inputs || {}).map(([k, v]) => `${esc(k)} ${typeof v === "number" && Math.abs(v) > 1e5 ? "$" + (v / 1e6).toLocaleString() + "M" : esc(v)}`).join(" · ");
+  $("#official").style.display = "block";
+  $("#official").innerHTML = `<b>Official answer (from XBRL):</b> ${fmt(o.answer, o.unit)}${o.winner ? ` · winner <b>${esc(o.winner)}</b>` : ""}<br><span style="color:#667085">inputs: ${inputs}</span>`;
+}
+function stream(design, q, qid) {
+  return new Promise(resolve => {
+    $(`#${design} .body`).innerHTML = "";
+    $(`#${design}-live`).textContent = "● running";
+    const url = `/api/mh/stream?design=${design}&q=${encodeURIComponent(q)}${qid ? "&qid=" + encodeURIComponent(qid) : ""}&review=${$("#review").checked ? 1 : 0}`;
+    const es = new EventSource(url);
+    es.onmessage = m => { const ev = JSON.parse(m.data); render(design, ev);
+      if (ev.type === "done") { es.close(); $(`#${design}-live`).textContent = ""; resolve(); } };
+    es.onerror = () => { es.close(); $(`#${design}-live`).textContent = ""; add(design, "connection closed", "err"); resolve(); };
+  });
+}
+async function runBoth() {
+  const q = $("#q").value.trim(); if (!q || running) return;
+  const opt = $("#pick").selectedOptions[0]; const qid = opt && opt.value && opt.dataset.q === q ? opt.value : "";
+  $("#official").style.display = "none";
+  running = 1; $("#go").disabled = true;
+  await Promise.all([stream("agent", q, qid), stream("langgraph", q, qid), stream("routed", q, qid), stream("pipeline", q, qid)]);
+  running = 0; $("#go").disabled = false; status();
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Chat memory strategies, one 6-turn script (COMPACT_AT=12,000 tokens, KEEP_TURNS=1, reviewer off)
+
+Pre-flight tokens per turn (what the first call of each turn would send):
+turn       full     window    summary
+   1      2,441      2,441      2,441
+   2     12,139     12,139     12,138
+   3     16,593      6,885      7,048
+   4     21,908      7,182      7,351
+   5     32,336     12,684     13,551
+   6     35,505      5,602      6,209
+
+    full: total $0.1290, 357,397 tokens in; last turn RIGHT (within tolerance), 1 tool calls
+          last answer: The operating margins of Coca-Cola (KO) and PepsiCo (PEP) differed by 16.47 percentage points. Coca-Cola's operating margin was 28.71% [KO p.88] and PepsiCo's operating margin was 12.24% [PEP p.78].
+  window: total $0.0879, 211,381 tokens in; last turn RIGHT (within tolerance), 7 tool calls
+          last answer: The operating margins of Coca-Cola (KO) and PepsiCo (PEP) differed by 16.464 percentage points. Coca-Cola's operating margin was 28.706% in 2025 [KO p.108], while PepsiCo's operating margin was 12.242% in 2025 [PEP p.105
+ summary: total $0.0751, 177,233 tokens in; last turn RIGHT (within tolerance), 1 tool calls
+          last answer: The operating margins of Coca-Cola (KO) and PepsiCo (PEP) differed by 16.47 points. KO's operating margin was 28.71% [KO p.108] and PEP's was 12.24% [PEP p.105].
+
+Pre-flight count vs billed (first call of each turn): billed minus counted ranged -323 to +408 tokens (-0.9% to +14.3%). The count is an estimate: it leaves out the tool definitions and counts our text rendering of the messages, not LangChain's exact request. Close enough to decide when to trim; not a bill.
+Official gap (XBRL): 16.46 points

@@ -1,0 +1,1185 @@
+[
+ {
+  "id": "ratio-AAPL-0",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 26.915,
+  "winner": "AAPL",
+  "text": "Apple Inc.'s net profit margin for the fiscal year ended 2025-09-27 was 26.915%. This was calculated using a net income of $112,010 million [AAPL p.40] and total net sales of $416,161 million [AAPL p.40].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00887,
+  "seconds": 13.7,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-AAPL-0",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 26.915,
+  "winner": "AAPL",
+  "text": "Apple Inc.'s net profit margin for the fiscal year ended 2025-09-27 was 26.915%. This was calculated using a net income of $112,010 million [AAPL p.40] and total net sales of $416,161 million [AAPL p.40].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02425,
+  "seconds": 14.4,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-NVDA-1",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 60.38,
+  "winner": "NVDA",
+  "text": "NVIDIA CORP's operating margin for the fiscal year ended 2026-01-25 was 60.38%. This was calculated using an operating income of $130,387 million [NVDA p.53] and revenue of $215,938 million [NVDA p.53].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00844,
+  "seconds": 6.3,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-NVDA-1",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 60.38,
+  "winner": "NVDA",
+  "text": "NVIDIA CORP's operating margin for the fiscal year ended 2026-01-25 was 60.38%. This was calculated using an operating income of $130,387 million [NVDA p.53] and revenue of $215,938 million [NVDA p.53].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02387,
+  "seconds": 14.1,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-COST-2",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 3.04,
+  "winner": "COST",
+  "text": "COSTCO WHOLESALE CORP /NEW's net profit margin for the fiscal year ended 2026-08-30 was 3.04%. This was calculated using a net income of $9,226 million [COST p.45] and total revenue of $303,154 million [COST p.45].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00816,
+  "seconds": 5.7,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-COST-2",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 3.04,
+  "winner": "COST",
+  "text": "COSTCO WHOLESALE CORP /NEW's net profit margin for the fiscal year ended 2026-08-30 was 3.04%. This was calculated using a net income of $9,226 million [COST p.45] and total revenue of $303,154 million [COST p.45].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02085,
+  "seconds": 11.6,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-NKE-3",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 6.7,
+  "winner": "NKE",
+  "text": "NIKE, Inc.'s net profit margin for the fiscal year ended 2026-05-31 was 6.70%. This was calculated using a net income of $3,108 million [NKE p.51] and revenues of $46,398 million [NKE p.51].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00883,
+  "seconds": 6.3,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-NKE-3",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 5,
+    "revise": true,
+    "problems": [
+     "The net profit margin in the answer text is 6.70%, but the answer_number is 6.7. These should match."
+    ]
+   },
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 6.7,
+  "winner": "NKE",
+  "text": "NIKE, Inc.'s net profit margin for the fiscal year ended 2026-05-31 was 6.7%. This was calculated using a net income of $3,108 million [NKE p.51] and revenues of $46,398 million [NKE p.51].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.04573,
+  "seconds": 25.3,
+  "revisions": 1
+ },
+ {
+  "id": "ratio-DIS-4",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 18.59,
+  "winner": "DIS",
+  "text": "WALT DISNEY CO/'s operating margin for the fiscal year ended 2025-09-27 was 18.59%. This was calculated using an operating income of $17,551 million [DIS p.132] and total revenues of $94,425 million [DIS p.148].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 4,
+  "usd": 0.01559,
+  "seconds": 13.1,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-DIS-4",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 5,
+    "revise": true,
+    "problems": [
+     "The operating income of $17,551 million is the \"Total segment operating income\" [DIS p.132], not the consolidated operating income for the company. It excludes items like \"Corporate and unallocated shared expenses\" of ($1,646) million, \"Restructuring and impairment charges\" of ($819) million, and \"TFCF and Hulu acquisition amortization\" of ($1,576) million [DIS p.71]."
+    ]
+   },
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 14.31,
+  "winner": "DIS",
+  "text": "WALT DISNEY CO/'s operating margin for the fiscal year ended 2025-09-27 was 14.31%. This was calculated using a consolidated operating income of $13,510 million (derived from Total segment operating income of $17,551 million, less Corporate and unallocated shared expenses of $1,646 million, Restructuring and impairment charges of $819 million, and TFCF and Hulu acquisition amortization of $1,576 million [DIS p.71]) and total revenues of $94,425 million [DIS p.148].",
+  "correct": false,
+  "why": "number 14.31 vs official 18.5872",
+  "tool_calls": 6,
+  "usd": 0.06234,
+  "seconds": 34.0,
+  "revisions": 1
+ },
+ {
+  "id": "ratio-CAT-5",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 3.178,
+  "winner": "CAT",
+  "text": "CATERPILLAR INC's research and development spending as a percentage of revenue for the fiscal year ended 2025-12-31 was 3.178%. Research and development expenses were $2,148 million [CAT p.90] and total sales and revenues were $67,589 million [CAT p.90].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00865,
+  "seconds": 6.2,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-CAT-5",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 3.178,
+  "winner": "CAT",
+  "text": "CATERPILLAR INC's research and development spending as a percentage of revenue for the fiscal year ended 2025-12-31 was 3.178%. Research and development expenses were $2,148 million [CAT p.90] and total sales and revenues were $67,589 million [CAT p.90].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02296,
+  "seconds": 11.3,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-LULU-6",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 14.22,
+  "winner": "LULU",
+  "text": "lululemon athletica inc.'s net profit margin for the fiscal year ended 2026-02-01 was 14.22%. This was calculated using a net income of $1,579,183 thousand [LULU p.77] and total revenue of $11,102,600 thousand [LULU p.77].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00875,
+  "seconds": 6.6,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-LULU-6",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 14.22,
+  "winner": "LULU",
+  "text": "lululemon athletica inc.'s net profit margin for the fiscal year ended 2026-02-01 was 14.22%. This was calculated using a net income of $1,579,183 thousand [LULU p.77] and total revenue of $11,102,600 thousand [LULU p.77].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02496,
+  "seconds": 12.9,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-HD-7",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 12.68,
+  "winner": "HD",
+  "text": "The Home Depot, Inc.'s operating income for the fiscal year ended 2026-02-01 was $20,890 million [HD p.68], and its net sales were $164,683 million [HD p.68]. This results in an operating margin of 12.68%.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00867,
+  "seconds": 6.4,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-HD-7",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 12.68,
+  "winner": "HD",
+  "text": "The Home Depot, Inc.'s operating income for the fiscal year ended 2026-02-01 was $20,890 million [HD p.68], and its net sales were $164,683 million [HD p.68]. This results in an operating margin of 12.68%.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02566,
+  "seconds": 16.3,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-MCD-8",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 31.85,
+  "winner": "MCD",
+  "text": "McDONALD\u2019S CORPORATION's net profit margin for the fiscal year ended 2025-12-31 was 31.85%. This was calculated using a net income of $8,563 million [MCD p.53] and total revenues of $26,885 million [MCD p.53].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00852,
+  "seconds": 5.6,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-MCD-8",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 31.85,
+  "winner": "MCD",
+  "text": "McDONALD\u2019S CORPORATION's net profit margin for the fiscal year ended 2025-12-31 was 31.85%. This was calculated using a net income of $8,563 million [MCD p.53] and total revenues of $26,885 million [MCD p.53].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02199,
+  "seconds": 11.9,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-ADBE-9",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": 30,
+  "winner": "ADBE",
+  "text": "ADOBE INC.'s net profit margin for the fiscal year ended 2025-11-28 was 30.00%. This was calculated using a net income of $7,130 million [ADBE p.79] and total revenue of $23,769 million [ADBE p.79].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00877,
+  "seconds": 6.5,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-ADBE-9",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 30,
+  "winner": "ADBE",
+  "text": "ADOBE INC.'s net profit margin for the fiscal year ended 2025-11-28 was 30.00%. This was calculated using a net income of $7,130 million [ADBE p.79] and total revenue of $23,769 million [ADBE p.79].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02427,
+  "seconds": 14.5,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-INTC-10",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": -4.19,
+  "winner": "INTC",
+  "text": "Intel Corporation's operating margin for the fiscal year ended 2025-12-27 was -4.19%. This is calculated from an operating loss of $(2,214) million [INTC p.44] and net revenue of $52,853 million [INTC p.44].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 5,
+  "usd": 0.01719,
+  "seconds": 12.3,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-INTC-10",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": -4.19,
+  "winner": "INTC",
+  "text": "Intel Corporation's operating margin for the fiscal year ended 2025-12-27 was -4.19%. This is calculated from an operating loss of $(2,214) million [INTC p.44] and net revenue of $52,853 million [INTC p.44].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 5,
+  "usd": 0.03741,
+  "seconds": 21.5,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-F-11",
+  "kind": "ratio",
+  "review": false,
+  "reviews": [],
+  "number": -4.369,
+  "winner": "F",
+  "text": "Ford Motor Co.'s net profit margin for the fiscal year ended 2025-12-31 was -4.369%. This is calculated from a net income of $(8,182) million [F p.120] and total revenues of $187,267 million [F p.160].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00866,
+  "seconds": 5.7,
+  "revisions": 0
+ },
+ {
+  "id": "ratio-F-11",
+  "kind": "ratio",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": -4.369,
+  "winner": "F",
+  "text": "Ford Motor Co.'s net profit margin for the fiscal year ended 2025-12-31 was -4.369%. This is calculated from a net income of $(8,182) million [F p.120] and total revenues of $187,267 million [F p.160].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02545,
+  "seconds": 14.1,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-MSFT-12",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 17.79,
+  "winner": "MSFT",
+  "text": "Microsoft Corporation's revenue increased by 17.79% from the fiscal year ended 2025-06-30 to the fiscal year ended 2026-06-30. Revenue was $281,724 million in 2025 and $331,839 million in 2026 [MSFT p.73].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.007,
+  "seconds": 6.9,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-MSFT-12",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 17.79,
+  "winner": "MSFT",
+  "text": "Microsoft Corporation's revenue increased by 17.79% from the fiscal year ended 2025-06-30 to the fiscal year ended 2026-06-30. Revenue was $281,724 million in 2025 and $331,839 million in 2026 [MSFT p.73].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01919,
+  "seconds": 495.6,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-AMZN-13",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 31.09,
+  "winner": "AMZN",
+  "text": "AMAZON.COM, INC.'s net income increased by 31.09% from $59,248 million in the fiscal year ended 2024-12-31 to $77,670 million in the fiscal year ended 2025-12-31 [AMZN p.59].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 4,
+  "usd": 0.00979,
+  "seconds": 2538.6,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-AMZN-13",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 31.09,
+  "winner": "AMZN",
+  "text": "AMAZON.COM, INC.'s net income increased from $59,248 million in the fiscal year ended 2024-12-31 to $77,670 million in the fiscal year ended 2025-12-31 [AMZN p.58]. This represents a 31.09% increase.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01648,
+  "seconds": 15.3,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-WMT-14",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 1.625,
+  "winner": "WMT",
+  "text": "Walmart Inc.'s operating income increased by 1.625% from $29,348 million in the fiscal year ended 2025-01-31 to $29,825 million in the fiscal year ended 2026-01-31 [WMT p.75].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00655,
+  "seconds": 6.7,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-WMT-14",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 1.625,
+  "winner": "WMT",
+  "text": "Walmart Inc.'s operating income increased by 1.625% from $29,348 million in the fiscal year ended 2025-01-31 to $29,825 million in the fiscal year ended 2026-01-31 [WMT p.75].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01784,
+  "seconds": 13.9,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-PEP-15",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 2.25,
+  "winner": "PEP",
+  "text": "PEPSICO INC's revenue increased by 2.25% from the prior fiscal year to the fiscal year ended 2025-12-27. Net revenue was $91,854 million in 2024 [PEP p.105] and $93,925 million in 2025 [PEP p.105].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00664,
+  "seconds": 7.0,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-PEP-15",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 2.25,
+  "winner": "PEP",
+  "text": "PEPSICO INC's revenue increased by 2.25% from the prior fiscal year to the fiscal year ended 2025-12-27. Net revenue was $91,854 million in 2024 [PEP p.105] and $93,925 million in 2025 [PEP p.105].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01817,
+  "seconds": 14.1,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-TGT-16",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": -9.435,
+  "winner": "TGT",
+  "text": "Target Corporation's net income decreased by 9.435% from $4,091 million in the prior fiscal year to $3,705 million in the fiscal year ended 2026-01-31 [TGT p.47].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00628,
+  "seconds": 9.6,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-TGT-16",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": -9.435,
+  "winner": "TGT",
+  "text": "Target Corporation's net income decreased by 9.435% from $4,091 million in the prior fiscal year to $3,705 million in the fiscal year ended 2026-01-31 [TGT p.47].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.02005,
+  "seconds": 19.7,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-NFLX-17",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 15.85,
+  "winner": "NFLX",
+  "text": "Netflix, Inc.'s total revenue increased by 15.85% from the fiscal year ended 2024-12-31 to the fiscal year ended 2025-12-31. Total revenues were $39,000,966 thousand in 2024 and $45,183,036 thousand in 2025 [NFLX p.37].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00638,
+  "seconds": 6.0,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-NFLX-17",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 15.85,
+  "winner": "NFLX",
+  "text": "Netflix, Inc.'s total revenue increased by 15.85% from the fiscal year ended 2024-12-31 to the fiscal year ended 2025-12-31. Total revenues were $39,000,966 thousand in 2024 and $45,183,036 thousand in 2025 [NFLX p.37].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01957,
+  "seconds": 13.1,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-DE-18",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": -29.2,
+  "winner": "DE",
+  "text": "DEERE & CO's net income decreased by 29.20% from $7,100 million in the prior fiscal year to $5,027 million in the fiscal year ended 2025-11-02 [DE p.100].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00697,
+  "seconds": 9.0,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-DE-18",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": -29.2,
+  "winner": "DE",
+  "text": "DEERE & CO's net income decreased by 29.20% from $7,100 million in the prior fiscal year to $5,027 million in the fiscal year ended 2025-11-02 [DE p.100].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01999,
+  "seconds": 14.0,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-LMT-19",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 10.24,
+  "winner": "LMT",
+  "text": "LOCKHEED MARTIN CORPORATION's operating income increased by 10.24% from $7,013 million in the prior fiscal year to $7,731 million in the fiscal year ended 2025-12-31 [LMT p.55].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00631,
+  "seconds": 5.7,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-LMT-19",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 10.24,
+  "winner": "LMT",
+  "text": "LOCKHEED MARTIN CORPORATION's operating income increased by 10.24% from $7,013 million in the prior fiscal year to $7,731 million in the fiscal year ended 2025-12-31 [LMT p.55].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01723,
+  "seconds": 14.7,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-CVS-20",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": 7.8,
+  "winner": "CVS",
+  "text": "CVS HEALTH CORPORATION's total revenues increased by 7.8% in 2025 compared to 2024 [CVS p.128].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 1,
+  "usd": 0.00547,
+  "seconds": 7.1,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-CVS-20",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 5,
+    "revise": true,
+    "problems": [
+     "The fiscal year in the question is 2025-12-31, but the evidence provided is from a 10-K filed for the fiscal year ended December 31, 2023. The data in the evidence compares fiscal years 2023 and 2022, not 2025 and 2024."
+    ]
+   }
+  ],
+  "number": null,
+  "winner": null,
+  "text": "I cannot answer this question because the available 10-K filing for CVS HEALTH CORPORATION is for the fiscal year ended 2023-12-31, and therefore does not contain information about the fiscal year ended 2025-12-31.",
+  "correct": false,
+  "why": "no number",
+  "tool_calls": 1,
+  "usd": 0.02294,
+  "seconds": 19.2,
+  "revisions": 1
+ },
+ {
+  "id": "yoy-META-21",
+  "kind": "yoy",
+  "review": false,
+  "reviews": [],
+  "number": -3.05,
+  "winner": "META",
+  "text": "Meta Platforms, Inc.'s net income decreased by 3.05% from $62,360 million in the fiscal year ended December 31, 2024 to $60,458 million in the fiscal year ended December 31, 2025 [META p.121].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.00656,
+  "seconds": 6.4,
+  "revisions": 0
+ },
+ {
+  "id": "yoy-META-21",
+  "kind": "yoy",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": -3.05,
+  "winner": "META",
+  "text": "Meta Platforms, Inc.'s net income decreased by 3.05% from $62,360 million in the fiscal year ended December 31, 2024 to $60,458 million in the fiscal year ended December 31, 2025 [META p.121].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 2,
+  "usd": 0.01966,
+  "seconds": 14.2,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-MRK-LLY-22",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 2463,
+  "winner": "MRK",
+  "text": "Merck & Co., Inc. spent more on research and development in its most recent fiscal year. Merck & Co., Inc. spent $15,800 million [MRK p.91] and ELI LILLY AND COMPANY spent $13,337 million [LLY p.67].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00802,
+  "seconds": 26.5,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-MRK-LLY-22",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 2463,
+  "winner": "MRK",
+  "text": "Merck & Co., Inc. spent more on research and development in its most recent fiscal year. Merck & Co., Inc. spent $15,800 million [MRK p.91] and ELI LILLY AND COMPANY spent $13,337 million [LLY p.67].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.0197,
+  "seconds": 12.9,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-PFE-BMY-23",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 486,
+  "winner": "PFE",
+  "text": "PFIZER INC spent more on research and development in its most recent fiscal year. PFIZER INC spent $10,437 million [PFE p.108] and BRISTOL-MYERS SQUIBB COMPANY spent $9,951 million [BMY p.125].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 4,
+  "usd": 0.01337,
+  "seconds": 11.8,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-PFE-BMY-23",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 486,
+  "winner": "PFE",
+  "text": "PFIZER INC spent more on research and development in its most recent fiscal year. PFIZER INC spent $10,437 million [PFE p.108] and BRISTOL-MYERS SQUIBB COMPANY spent $9,951 million [BMY p.125].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 4,
+  "usd": 0.02785,
+  "seconds": 18.6,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-GOOGL-META-24",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 3715,
+  "winner": "GOOGL",
+  "text": "Alphabet Inc. spent more on research and development in its most recent fiscal year. Alphabet Inc. spent $61,087 million [GOOGL p.63] while Meta Platforms, Inc. spent $57,372 million [META p.124].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00806,
+  "seconds": 6.7,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-GOOGL-META-24",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 3715,
+  "winner": "GOOGL",
+  "text": "Alphabet Inc. spent more on research and development in its most recent fiscal year. Alphabet Inc. spent $61,087 million [GOOGL p.63] while Meta Platforms, Inc. spent $57,372 million [META p.124].",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02283,
+  "seconds": 15.4,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-AAPL-MSFT-25",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 1012,
+  "winner": "MSFT",
+  "text": "MICROSOFT CORPORATION spent more on research and development in its most recent fiscal year, with $35,562 million [MSFT p.60], compared to Apple Inc.'s $34,550 million [AAPL p.32]. Microsoft spent $1,012 million more than Apple.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00789,
+  "seconds": 7.1,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-AAPL-MSFT-25",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 1012,
+  "winner": "MSFT",
+  "text": "MICROSOFT CORPORATION spent more on research and development in its most recent fiscal year, with $35,562 million [MSFT p.60], compared to Apple Inc.'s $34,550 million [AAPL p.32]. Microsoft spent $1,012 million more than Apple.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02161,
+  "seconds": 15.6,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-AMGN-BMY-26",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 2679,
+  "winner": "BMY",
+  "text": "BRISTOL-MYERS SQUIBB COMPANY spent more on research and development in its most recent fiscal year. BRISTOL-MYERS SQUIBB COMPANY's research and development expense was $9,951 million [BMY p.125], while Amgen Inc.'s was $7,272 million [AMGN p.108]. This is a difference of $2,679 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00784,
+  "seconds": 7.2,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-AMGN-BMY-26",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 2679,
+  "winner": "BMY",
+  "text": "BRISTOL-MYERS SQUIBB COMPANY spent more on research and development in its most recent fiscal year. BRISTOL-MYERS SQUIBB COMPANY's research and development expense was $9,951 million [BMY p.125], while Amgen Inc.'s was $7,272 million [AMGN p.108]. This is a difference of $2,679 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02322,
+  "seconds": 15.1,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-ORCL-INTC-27",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 6307,
+  "winner": "INTC",
+  "text": "Intel Corporation spent more on research and development in its most recent fiscal year, with $13,774 million [INTC p.44] compared to Oracle Corporation's $7,467 million [ORCL p.88]. This is a difference of $6,307 million.",
+  "correct": false,
+  "why": "number 6307 vs official 3502.0",
+  "tool_calls": 3,
+  "usd": 0.00788,
+  "seconds": 7.3,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-ORCL-INTC-27",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 6307,
+  "winner": "INTC",
+  "text": "Intel Corporation spent more on research and development in its most recent fiscal year, with $13,774 million [INTC p.44] compared to Oracle Corporation's $7,467 million [ORCL p.88]. This is a difference of $6,307 million.",
+  "correct": false,
+  "why": "number 6307 vs official 3502.0",
+  "tool_calls": 3,
+  "usd": 0.02143,
+  "seconds": 13.9,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-NVDA-INTC-28",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 4723,
+  "winner": "NVDA",
+  "text": "NVIDIA CORP spent more on research and development in its most recent fiscal year. NVIDIA spent $18,497 million [NVDA p.58] compared to Intel Corporation's $13,774 million [INTC p.44]. NVIDIA spent $4,723 million more than Intel.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00873,
+  "seconds": 9.1,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-NVDA-INTC-28",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 4723,
+  "winner": "NVDA",
+  "text": "NVIDIA CORP spent more on research and development in its most recent fiscal year. NVIDIA spent $18,497 million [NVDA p.58] compared to Intel Corporation's $13,774 million [INTC p.44]. NVIDIA spent $4,723 million more than Intel.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02362,
+  "seconds": 14.8,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-MSFT-GOOGL-29",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 25525,
+  "winner": "GOOGL",
+  "text": "Alphabet Inc. spent more on research and development in its most recent fiscal year. Alphabet Inc. spent $61,087 million [GOOGL p.63] compared to Microsoft Corporation's $35,562 million [MSFT p.60]. This is $25,525 million more.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00807,
+  "seconds": 7.0,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-MSFT-GOOGL-29",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 25525,
+  "winner": "GOOGL",
+  "text": "Alphabet Inc. spent more on research and development in its most recent fiscal year. Alphabet Inc. spent $61,087 million [GOOGL p.63] compared to Microsoft Corporation's $35,562 million [MSFT p.60]. This is $25,525 million more.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.0226,
+  "seconds": 14.5,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-ABT-AMGN-30",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 4330,
+  "winner": "AMGN",
+  "text": "Amgen Inc. spent more on research and development in its most recent fiscal year. Amgen Inc. spent $7,272 million [AMGN p.107] while ABBOTT LABORATORIES spent $2,942 million [ABT p.56]. This is a difference of $4,330 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00813,
+  "seconds": 6.8,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-ABT-AMGN-30",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 4330,
+  "winner": "AMGN",
+  "text": "Amgen Inc. spent more on research and development in its most recent fiscal year. Amgen Inc. spent $7,272 million [AMGN p.107] while ABBOTT LABORATORIES spent $2,942 million [ABT p.56]. This is a difference of $4,330 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.02181,
+  "seconds": 12.3,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-BA-LMT-31",
+  "kind": "pair_amt",
+  "review": false,
+  "reviews": [],
+  "number": 1615,
+  "winner": "BA",
+  "text": "THE BOEING COMPANY (BA) spent more on research and development in its most recent fiscal year. BA's research and development expense was $3,615 million [BA p.40], while Lockheed Martin Corporation (LMT) spent $2,000 million on company-funded research and development [LMT p.102]. This is a difference of $1,615 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.00786,
+  "seconds": 6.4,
+  "revisions": 0
+ },
+ {
+  "id": "pair_amt-BA-LMT-31",
+  "kind": "pair_amt",
+  "review": true,
+  "reviews": [
+   {
+    "score": 10,
+    "revise": false,
+    "problems": []
+   }
+  ],
+  "number": 1615,
+  "winner": "BA",
+  "text": "THE BOEING COMPANY (BA) spent more on research and development in its most recent fiscal year. BA's research and development expense was $3,615 million [BA p.40], while Lockheed Martin Corporation (LMT) spent $2,000 million on company-funded research and development [LMT p.102]. This is a difference of $1,615 million.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 3,
+  "usd": 0.01956,
+  "seconds": 2275.6,
+  "revisions": 0
+ },
+ {
+  "id": "pair_ratio-KO-PEP-32",
+  "kind": "pair_ratio",
+  "review": false,
+  "reviews": [],
+  "number": 16.464,
+  "winner": "KO",
+  "text": "COCA COLA CO had a higher operating margin of 28.706% [KO p.108] compared to PEPSICO INC's operating margin of 12.242% [PEP p.105] in its most recent fiscal year. The difference was 16.464 percentage points.",
+  "correct": true,
+  "why": "within tolerance",
+  "tool_calls": 7,
+  "usd": 0.01775,
+  "seconds": 30.7,
+  "revisions": 0
+ }
+]

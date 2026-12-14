@@ -1,0 +1,584 @@
+{
+ "held_out_companies": [
+  "COP",
+  "COST",
+  "LLY",
+  "LMT",
+  "LYV",
+  "MRK",
+  "MSFT",
+  "SBUX",
+  "UAA",
+  "UPS",
+  "USB",
+  "YETI"
+ ],
+ "n_train": 1076,
+ "n_test": 330,
+ "train_routes": {
+  "code": 280,
+  "light": 505,
+  "agent": 291
+ },
+ "test_routes": {
+  "code": 101,
+  "light": 139,
+  "agent": 90
+ },
+ "cv": {
+  "lr_emb": {
+   "n": 1076,
+   "accuracy": 0.9749,
+   "too_cheap": 14,
+   "too_expensive": 13,
+   "per_route": {
+    "code": {
+     "recall": 0.964,
+     "precision": 0.957
+    },
+    "light": {
+     "recall": 0.992,
+     "precision": 0.994
+    },
+    "agent": {
+     "recall": 0.955,
+     "precision": 0.959
+    }
+   },
+   "confusion": [
+    [
+     270,
+     1,
+     9
+    ],
+    [
+     1,
+     501,
+     3
+    ],
+    [
+     11,
+     2,
+     278
+    ]
+   ]
+  },
+  "xgb_feat": {
+   "n": 1076,
+   "accuracy": 0.987,
+   "too_cheap": 6,
+   "too_expensive": 8,
+   "per_route": {
+    "code": {
+     "recall": 0.986,
+     "precision": 0.989
+    },
+    "light": {
+     "recall": 0.986,
+     "precision": 0.986
+    },
+    "agent": {
+     "recall": 0.99,
+     "precision": 0.986
+    }
+   },
+   "confusion": [
+    [
+     276,
+     4,
+     0
+    ],
+    [
+     3,
+     498,
+     4
+    ],
+    [
+     0,
+     3,
+     288
+    ]
+   ]
+  },
+  "xgb_both": {
+   "n": 1076,
+   "accuracy": 0.9833,
+   "too_cheap": 5,
+   "too_expensive": 13,
+   "per_route": {
+    "code": {
+     "recall": 0.971,
+     "precision": 0.993
+    },
+    "light": {
+     "recall": 0.99,
+     "precision": 0.99
+    },
+    "agent": {
+     "recall": 0.983,
+     "precision": 0.963
+    }
+   },
+   "confusion": [
+    [
+     272,
+     2,
+     6
+    ],
+    [
+     0,
+     500,
+     5
+    ],
+    [
+     2,
+     3,
+     286
+    ]
+   ]
+  },
+  "rules": {
+   "n": 1076,
+   "accuracy": 0.869,
+   "too_cheap": 37,
+   "too_expensive": 104,
+   "per_route": {
+    "code": {
+     "recall": 0.986,
+     "precision": 1.0
+    },
+    "light": {
+     "recall": 0.802,
+     "precision": 0.908
+    },
+    "agent": {
+     "recall": 0.873,
+     "precision": 0.718
+    }
+   },
+   "confusion": [
+    [
+     276,
+     4,
+     0
+    ],
+    [
+     0,
+     405,
+     100
+    ],
+    [
+     0,
+     37,
+     254
+    ]
+   ]
+  }
+ },
+ "test": {
+  "lr_emb": {
+   "n": 330,
+   "accuracy": 0.9758,
+   "too_cheap": 3,
+   "too_expensive": 5,
+   "per_route": {
+    "code": {
+     "recall": 0.96,
+     "precision": 0.97
+    },
+    "light": {
+     "recall": 0.993,
+     "precision": 0.986
+    },
+    "agent": {
+     "recall": 0.967,
+     "precision": 0.967
+    }
+   },
+   "confusion": [
+    [
+     97,
+     2,
+     2
+    ],
+    [
+     0,
+     138,
+     1
+    ],
+    [
+     3,
+     0,
+     87
+    ]
+   ],
+   "ms_per_question_model_only": 0.008
+  },
+  "xgb_feat": {
+   "n": 330,
+   "accuracy": 0.9879,
+   "too_cheap": 1,
+   "too_expensive": 3,
+   "per_route": {
+    "code": {
+     "recall": 0.98,
+     "precision": 1.0
+    },
+    "light": {
+     "recall": 0.993,
+     "precision": 0.986
+    },
+    "agent": {
+     "recall": 0.989,
+     "precision": 0.978
+    }
+   },
+   "confusion": [
+    [
+     99,
+     1,
+     1
+    ],
+    [
+     0,
+     138,
+     1
+    ],
+    [
+     0,
+     1,
+     89
+    ]
+   ],
+   "ms_per_question_model_only": 0.012,
+   "confidence_floor": {
+    "0.5": {
+     "n": 330,
+     "accuracy": 0.9879,
+     "too_cheap": 1,
+     "too_expensive": 3,
+     "per_route": {
+      "code": {
+       "recall": 0.98,
+       "precision": 1.0
+      },
+      "light": {
+       "recall": 0.993,
+       "precision": 0.986
+      },
+      "agent": {
+       "recall": 0.989,
+       "precision": 0.978
+      }
+     },
+     "confusion": [
+      [
+       99,
+       1,
+       1
+      ],
+      [
+       0,
+       138,
+       1
+      ],
+      [
+       0,
+       1,
+       89
+      ]
+     ]
+    },
+    "0.6": {
+     "n": 330,
+     "accuracy": 0.9879,
+     "too_cheap": 1,
+     "too_expensive": 3,
+     "per_route": {
+      "code": {
+       "recall": 0.98,
+       "precision": 1.0
+      },
+      "light": {
+       "recall": 0.993,
+       "precision": 0.986
+      },
+      "agent": {
+       "recall": 0.989,
+       "precision": 0.978
+      }
+     },
+     "confusion": [
+      [
+       99,
+       1,
+       1
+      ],
+      [
+       0,
+       138,
+       1
+      ],
+      [
+       0,
+       1,
+       89
+      ]
+     ]
+    },
+    "0.7": {
+     "n": 330,
+     "accuracy": 0.9879,
+     "too_cheap": 0,
+     "too_expensive": 4,
+     "per_route": {
+      "code": {
+       "recall": 0.98,
+       "precision": 1.0
+      },
+      "light": {
+       "recall": 0.986,
+       "precision": 0.993
+      },
+      "agent": {
+       "recall": 1.0,
+       "precision": 0.968
+      }
+     },
+     "confusion": [
+      [
+       99,
+       1,
+       1
+      ],
+      [
+       0,
+       137,
+       2
+      ],
+      [
+       0,
+       0,
+       90
+      ]
+     ]
+    },
+    "0.8": {
+     "n": 330,
+     "accuracy": 0.9818,
+     "too_cheap": 0,
+     "too_expensive": 6,
+     "per_route": {
+      "code": {
+       "recall": 0.98,
+       "precision": 1.0
+      },
+      "light": {
+       "recall": 0.971,
+       "precision": 1.0
+      },
+      "agent": {
+       "recall": 1.0,
+       "precision": 0.938
+      }
+     },
+     "confusion": [
+      [
+       99,
+       0,
+       2
+      ],
+      [
+       0,
+       135,
+       4
+      ],
+      [
+       0,
+       0,
+       90
+      ]
+     ]
+    },
+    "0.9": {
+     "n": 330,
+     "accuracy": 0.9788,
+     "too_cheap": 0,
+     "too_expensive": 7,
+     "per_route": {
+      "code": {
+       "recall": 0.98,
+       "precision": 1.0
+      },
+      "light": {
+       "recall": 0.964,
+       "precision": 1.0
+      },
+      "agent": {
+       "recall": 1.0,
+       "precision": 0.928
+      }
+     },
+     "confusion": [
+      [
+       99,
+       0,
+       2
+      ],
+      [
+       0,
+       134,
+       5
+      ],
+      [
+       0,
+       0,
+       90
+      ]
+     ]
+    }
+   }
+  },
+  "xgb_both": {
+   "n": 330,
+   "accuracy": 0.9758,
+   "too_cheap": 1,
+   "too_expensive": 7,
+   "per_route": {
+    "code": {
+     "recall": 0.99,
+     "precision": 0.99
+    },
+    "light": {
+     "recall": 0.957,
+     "precision": 1.0
+    },
+    "agent": {
+     "recall": 0.989,
+     "precision": 0.927
+    }
+   },
+   "confusion": [
+    [
+     100,
+     0,
+     1
+    ],
+    [
+     0,
+     133,
+     6
+    ],
+    [
+     1,
+     0,
+     89
+    ]
+   ],
+   "ms_per_question_model_only": 0.016
+  },
+  "rules": {
+   "n": 330,
+   "accuracy": 0.8909,
+   "too_cheap": 8,
+   "too_expensive": 28,
+   "per_route": {
+    "code": {
+     "recall": 0.98,
+     "precision": 1.0
+    },
+    "light": {
+     "recall": 0.813,
+     "precision": 0.919
+    },
+    "agent": {
+     "recall": 0.911,
+     "precision": 0.759
+    }
+   },
+   "confusion": [
+    [
+     99,
+     2,
+     0
+    ],
+    [
+     0,
+     113,
+     26
+    ],
+    [
+     0,
+     8,
+     82
+    ]
+   ]
+  },
+  "llm": {
+   "n": 330,
+   "accuracy": 0.7515,
+   "too_cheap": 8,
+   "too_expensive": 74,
+   "per_route": {
+    "code": {
+     "recall": 0.713,
+     "precision": 0.96
+    },
+    "light": {
+     "recall": 0.676,
+     "precision": 0.94
+    },
+    "agent": {
+     "recall": 0.911,
+     "precision": 0.529
+    }
+   },
+   "confusion": [
+    [
+     72,
+     1,
+     28
+    ],
+    [
+     0,
+     94,
+     45
+    ],
+    [
+     3,
+     5,
+     82
+    ]
+   ],
+   "usd_total": 0.0087,
+   "ms_per_question": 546
+  }
+ },
+ "picked": "xgb_feat",
+ "misroutes": [
+  {
+   "question": "Under Armour total liab?",
+   "true": "code",
+   "pred": "agent",
+   "p": 0.86
+  },
+  {
+   "question": "MRK assets?",
+   "true": "code",
+   "pred": "light",
+   "p": 0.71
+  },
+  {
+   "question": "Live Nation R&D last year?",
+   "true": "light",
+   "pred": "agent",
+   "p": 0.99
+  },
+  {
+   "question": "USB's biggest risks?",
+   "true": "agent",
+   "pred": "light",
+   "p": 0.65
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+Reviewer eval: 32 multi-step questions, LangGraph agent, reviewer gemini-2.5-pro (pass >= 8/10, at most 2 revisions)
+
+right, reviewer off: 31/32   cost $0.273
+right, reviewer on:  29/32   cost $0.775
+wrong -> right (fixed):  0  []
+right -> wrong (broken): 2  ['ratio-DIS-4', 'yoy-CVS-20']
+questions sent back at least once: 3, right in the end: 1
+
+Caution: the two runs also differ by ordinary run-to-run noise (the agent can pick different
+searches each time), so a 1-2 question difference on 42 is not evidence either way.
+first-review score: avg 10.0 on answers that were right, 10.0 where the no-review run was wrong
+
+Stopped at 65 of 84 runs (system low on memory, twice); called at the 32 questions run both ways.

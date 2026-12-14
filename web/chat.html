@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC Doc-Intel · Chat with follow-ups</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #fff; --ink: #1d2330; --muted: #667085; --line: #e3e6eb;
+  --accent: #2456c9; --good: #137a3d; --goodbg: #e6f4ea; --bad: #b42318; --badbg: #fdecea;
+  --warn: #9a5b00; --warnbg: #fff4e0; --calc: #6b3fa0; --calcbg: #f3ecfb; --rw: #0e7c86; --rwbg: #e7f6f7;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; }
+header { padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; }
+header span, header a { color: var(--muted); font-size: 13px; }
+#budget { margin-left: auto; }
+.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px 20px 0; min-height: 0; }
+@media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-height: 0; }
+.col .top { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.col h2 { margin: 0; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.col .what { color: var(--muted); font-size: 12.5px; }
+.total { font-size: 12px; color: var(--muted); font-weight: 400; white-space: nowrap; }
+.feed { flex: 1; overflow-y: auto; padding: 10px 14px 14px; }
+.you { margin: 12px 0 6px auto; max-width: 85%; background: var(--accent); color: #fff; padding: 7px 11px; border-radius: 12px 12px 2px 12px; width: fit-content; }
+.bot { margin: 6px 0 4px; max-width: 95%; }
+.steps { font-size: 12.5px; color: #444; }
+.step { border-left: 3px solid var(--line); padding: 3px 0 3px 9px; margin: 3px 0; animation: in .25s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; } }
+.step.rw { border-color: var(--rw); background: var(--rwbg); border-radius: 0 6px 6px 0; padding: 6px 9px; }
+.step.rw b { color: var(--rw); }
+.step.search { border-color: var(--accent); }
+.step.calc { border-color: var(--calc); }
+.step.mem { border-color: #c0c6d0; color: var(--muted); }
+.step.trim { border-color: #0e7c86; background: #eef8f8; border-radius: 0 6px 6px 0; }
+.step.review { border-color: #7a4fc0; background: #f5f0fc; border-radius: 0 6px 6px 0; }
+.step.review.fail { border-color: var(--bad); background: var(--badbg); }
+.step.err { border-color: var(--bad); background: var(--badbg); }
+.k { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+code { font: 12px Consolas, monospace; background: #f1f2f5; padding: 1px 4px; border-radius: 4px; }
+.reply { background: #f4f6fb; border: 1px solid #dde3f0; border-radius: 2px 12px 12px 12px; padding: 8px 11px; margin-top: 5px; }
+.meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--warnbg); color: var(--warn); margin: 3px 4px 0 0; }
+a.cite { color: var(--accent); text-decoration: none; font-weight: 600; }
+.empty { color: var(--muted); font-size: 13px; padding: 6px 0; }
+footer { padding: 12px 20px 14px; }
+.bar { display: flex; gap: 8px; }
+.bar input { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: .5; cursor: default; }
+.scripts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+.chip { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: #eef2f8; cursor: pointer; border: 1px solid var(--line); }
+.chip:hover { background: #e2e9f7; }
+.hint { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chat with follow-ups</h1>
+  <span>two ways to remember a conversation, side by side</span>
+  <a href="/agent">one-shot agents →</a>
+  <span id="budget">…</span>
+</header>
+
+<div class="cols">
+  <div class="col" id="rewrite">
+    <div class="top">
+      <h2>Rewrite, then search <span class="total" id="rewrite-total"></span></h2>
+      <div class="what">a Gemini call rewrites each follow-up into a standalone question, then a trained router (XGBoost) sends it to the cheapest path: <b>code</b> (extracted numbers + Python, $0), <b>light</b> (one search + Flash, thinking off) or the <b>agent</b>. Remembers only the questions and answers.</div>
+    </div>
+    <div class="feed"><div class="empty">Ask something, then follow up.</div></div>
+  </div>
+  <div class="col" id="memory">
+    <div class="top">
+      <h2>Agent with memory (LangGraph) <span class="total" id="memory-total"></span></h2>
+      <div class="what">the agent's whole conversation, tool results included, is saved by a LangGraph checkpointer under this chat's thread id. It can reuse numbers it already found. Before each turn it <b>counts the tokens</b> it is about to send (Gemini count_tokens); past 12,000 it shrinks the history by the strategy below. Has a <b>stock_price</b> tool (Yahoo Finance); the rewrite side only has the filings.</div>
+    </div>
+    <div class="feed"><div class="empty">Ask something, then follow up.</div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="bar">
+    <input id="msg" placeholder="Ask a question, then a follow-up like “what about net margin?”" autocomplete="off">
+    <button id="send">Send</button>
+    <button class="ghost" id="reset">New conversation</button>
+    <select id="strategy" title="How the memory side keeps a long conversation in budget">
+      <option value="summary">memory: summarize old turns</option>
+      <option value="window">memory: drop old turns</option>
+      <option value="full">memory: keep everything</option>
+    </select>
+  </div>
+  <div class="scripts" id="scripts"><span class="hint">Play a scripted chat:</span></div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SCRIPTS = {
+  "Coke vs Pepsi": ["Which had the higher operating margin, Coca-Cola or PepsiCo, and by how many points?",
+                    "What about net margin?",
+                    "And how did each company's net income change from the prior year, in percent?"],
+  "Big tech R&D": ["How much did Microsoft spend on research and development last fiscal year?",
+                   "And Alphabet?", "Which one spent more as a share of revenue?"],
+  "Home Depot": ["What was Home Depot's operating margin?", "How does that compare with Lowe's?",
+                 "Add Menards to the comparison."],
+  "Vague follow-up": ["What was Nike's revenue last fiscal year?", "What about the margin?"],
+  "10-K vs stock price": ["What did Apple's latest 10-K report for revenue and net income growth?",
+                          "Did that 10-K do a good job of predicting Apple's stock price since it was filed?",
+                          "How does that compare with Microsoft?"],
+};
+let sid = null, busy = false;
+const totals = {rewrite: {usd: 0, turns: 0}, memory: {usd: 0, turns: 0}};
+
+function priceLine(r) {   // the stock_price tool's summary, one line
+  const sign = v => (v > 0 ? "+" : "") + v + "%";
+  return `${esc(r.ticker)} $${r.start.close} (${r.start.date}) → $${r.end.close} (${r.end.date}): <b>${sign(r.change_pct)}</b>
+    · ${esc(r.benchmark.name)} ${sign(r.benchmark.change_pct)} · ${r.vs_benchmark_pts > 0 ? "beat" : "trailed"} it by ${Math.abs(r.vs_benchmark_pts)} pts
+    <small>(Yahoo Finance; 10-K filed ${esc(r["10k_filed"])})</small>`;
+}
+function cites(text) {
+  return esc(text).replace(/\[([^\]]*\bp\.?\s*\d+[^\]]*)\]/g, (m, inner) =>
+    "[" + inner.replace(/\b([A-Z]{1,5})\s+p\.?\s*(\d+)/g,
+      (r, t, p) => `<a class="cite" target="_blank" href="/pdf/${t}#page=${p}">${t} p.${p}</a>`) + "]");
+}
+async function status() {
+  const s = await (await fetch("/api/mh/status")).json();
+  $("#budget").textContent = `spent today $${s.spent_today.toFixed(3)} of $${s.daily_cap.toFixed(2)} cap`;
+}
+async function reset() {
+  sid = (await (await fetch("/api/chat/new", {method: "POST"})).json()).sid;
+  for (const d of ["rewrite", "memory"]) {
+    $(`#${d} .feed`).innerHTML = `<div class="empty">New conversation. Ask something, then follow up.</div>`;
+    totals[d] = {usd: 0, turns: 0}; $(`#${d}-total`).textContent = "";
+  }
+}
+function turnBox(design, message) {
+  const feed = $(`#${design} .feed`);
+  feed.querySelector(".empty")?.remove();
+  const you = document.createElement("div"); you.className = "you"; you.textContent = message; feed.appendChild(you);
+  const bot = document.createElement("div"); bot.className = "bot";
+  bot.innerHTML = `<div class="steps"></div>`; feed.appendChild(bot);
+  feed.scrollTop = feed.scrollHeight;
+  return bot;
+}
+function step(bot, html, cls) {
+  const d = document.createElement("div"); d.className = "step " + cls; d.innerHTML = html;
+  bot.querySelector(".steps").appendChild(d);
+  const feed = bot.parentElement; feed.scrollTop = feed.scrollHeight;
+}
+function render(design, bot, ev) {
+  const t = ev.type;
+  if (t === "start") {
+    if (ev.history_messages !== undefined && ev.history_messages > 0)
+      step(bot, `<span class="k">memory</span> continuing from ${ev.history_messages} saved messages`, "mem");
+    return;
+  }
+  if (t === "rewrite") {
+    let h = `<span class="k">rewritten as</span><br><b>${esc(ev.standalone || "—")}</b>`;
+    if (ev.tickers?.length) h += ` <span class="k">· ${ev.tickers.join(", ")}</span>`;
+    if (ev.missing?.length) h += `<br><span class="badge">not in the filings: ${esc(ev.missing.join(", "))}</span>`;
+    if (ev.clarify) h += `<br><span class="k">asks you back instead</span>`;
+    return step(bot, h, "rw");
+  }
+  if (t === "route") return step(bot, `<span class="k">router</span> → <b>${esc(ev.route)}</b> <small>(${Math.round(ev.p * 100)}%)</small>`, "trim");
+  if (t === "escalate") return step(bot, `<span class="k">handed up</span> ${esc(ev.from)} → <b>${esc(ev.to || "none")}</b>: ${esc(ev.why)}`, "trim");
+  if (t === "retrieve") return step(bot, `<span class="k">search · ${esc(ev.ticker)}</span> → pages ${ev.pages.join(", ")}`, "search");
+  if (t === "model") return;
+  if (t === "tool_call") {
+    const a = ev.args || {};
+    const html = ev.tool === "stock_price" ? `<span class="k">stock price · ${esc(a.ticker)}</span> ${esc(a.start_date || "10-K filing date")} → ${esc(a.end_date || "today")} <span id="${design}-${sid}-${ev.n}-${bot.dataset.turn}"></span>`
+      : ev.tool === "calculator" ? `<span class="k">calculator</span> <code>${esc(a.expression)}</code> <span id="${design}-${sid}-${ev.n}-${bot.dataset.turn}"></span>`
+      : ev.tool === "read_page" ? `<span class="k">read page · ${esc(a.ticker)} p.${esc(a.page)}</span>`
+      : `<span class="k">search · ${esc(a.ticker)}</span> “${esc(a.query)}” <span id="${design}-${sid}-${ev.n}-${bot.dataset.turn}"></span>`;
+    return step(bot, html, ev.tool === "calculator" || ev.tool === "stock_price" ? "calc" : "search");
+  }
+  if (t === "tool_result") {
+    const el = document.getElementById(`${design}-${sid}-${ev.n}-${bot.dataset.turn}`); if (!el) return;
+    if (ev.error) el.innerHTML = `<span class="badge">${esc(ev.error)}</span>`;
+    else if (ev.tool === "stock_price") el.innerHTML = `→ ${priceLine(ev.result)}`;
+    else if (ev.tool === "calculator") el.innerHTML = `= <b>${Number(ev.result).toLocaleString(undefined, {maximumFractionDigits: 4})}</b>`;
+    else el.textContent = `→ pages ${ev.result.map(r => r.page).join(", ")}`;
+    return;
+  }
+  if (t === "answer") {
+    const d = document.createElement("div"); d.className = "reply";
+    d.innerHTML = cites(ev.answer_text) + (ev.flags || []).map(f => `<br><span class="badge">${esc(f)}</span>`).join("");
+    bot.appendChild(d); return;
+  }
+  if (t === "memory") {
+    let h = `<span class="k">pre-flight count</span> ${ev.tokens_before.toLocaleString()} tokens`;
+    if (ev.turns_dropped) h += ` → <b>${ev.tokens_after.toLocaleString()}</b> after ${ev.strategy === "summary" ? "summarizing" : "dropping"} ${ev.turns_dropped} old turn${ev.turns_dropped > 1 ? "s" : ""}`
+      + (ev.summary ? `<details><summary>summary kept</summary><div style="white-space:pre-wrap">${cites(ev.summary)}</div></details>` : "");
+    else h += ` <small>(${ev.strategy}; trims past 12,000)</small>`;
+    if (ev.over_limit) h += ` <span class="badge">over the limit, not sent</span>`;
+    return step(bot, h, ev.turns_dropped ? "trim" : "mem");
+  }
+  if (t === "preflight") {
+    const el = bot.querySelector(".step.mem, .step.trim");
+    if (el) el.insertAdjacentHTML("beforeend", ` <small>· billed ${ev.billed.toLocaleString()} (the count leaves out tool definitions)</small>`);
+    return;
+  }
+  if (t === "review") {
+    const verdict = ev.score == null ? "review failed" : ev.passed ? "passed" : ev.revise ? "sent back" : "still failing";
+    let h = `<span class="k">reviewer</span> <b>${ev.score ?? "?"}/10</b> ${verdict}`;
+    if ((ev.problems || []).length) h += `<br>${ev.problems.map(esc).join("<br>")}`;
+    return step(bot, h, ev.passed ? "review" : "review fail");
+  }
+  if (t === "error") return step(bot, `<span class="k">error</span> ${esc(ev.error)}`, "err");
+  if (t === "done") {
+    const m = document.createElement("div"); m.className = "meta";
+    const parts = [`${ev.seconds ?? "?"}s`];
+    if (ev.tool_calls !== undefined) parts.push(`${ev.tool_calls} tool calls`);
+    if (ev.tokens_in !== undefined) parts.push(`${ev.tokens_in.toLocaleString()} tokens in`);
+    if (ev.usd !== undefined) parts.push(`$${ev.usd.toFixed(4)} this turn`);
+    m.textContent = parts.join(" · "); bot.appendChild(m);
+    if (ev.usd !== undefined) {
+      totals[design].usd += ev.usd; totals[design].turns += 1;
+      $(`#${design}-total`).textContent = `${totals[design].turns} turns · $${totals[design].usd.toFixed(4)} total`;
+    }
+  }
+}
+function stream(design, message, turnNo) {
+  return new Promise(resolve => {
+    const bot = turnBox(design, message); bot.dataset.turn = turnNo;
+    const es = new EventSource(`/api/chat/stream?design=${design}&sid=${sid}&m=${encodeURIComponent(message)}&memory=${$("#strategy").value}`);
+    es.onmessage = e => { const ev = JSON.parse(e.data); render(design, bot, ev);
+      if (ev.type === "done") { es.close(); resolve(); } };
+    es.onerror = () => { es.close(); step(bot, "connection closed", "err"); resolve(); };
+  });
+}
+let turnNo = 0;
+async function send(text) {
+  const message = (text ?? $("#msg").value).trim(); if (!message || busy) return;
+  busy = true; $("#send").disabled = true; $("#msg").value = ""; turnNo += 1;
+  await Promise.all([stream("rewrite", message, turnNo), stream("memory", message, turnNo)]);
+  busy = false; $("#send").disabled = false; status(); $("#msg").focus();
+}
+async function play(name) {
+  if (busy) return;
+  await reset();
+  for (const m of SCRIPTS[name]) await send(m);
+}
+$("#send").onclick = () => send();
+$("#msg").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+$("#reset").onclick = reset;
+for (const name of Object.keys(SCRIPTS)) {
+  const c = document.createElement("span"); c.className = "chip"; c.textContent = name; c.onclick = () => play(name);
+  $("#scripts").appendChild(c);
+}
+reset(); status();
+</script>
+</body>
+</html>

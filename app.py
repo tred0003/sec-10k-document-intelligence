@@ -116,6 +116,8 @@ def ask(req: Ask):
         out["answer"] = (llamaindex_rag.answer_from if li else rag.answer_from)(
             req.question, company_name(req.ticker), hits)
         out["seconds"]["answer"] = round(time.time() - t1, 2)
+        if not (out["answer"]["found"] and out["answer"]["printed"]):
+            out["help"] = suggest(req.question, req.ticker, hits)
     # A question from the labeled set gets graded against its official value.
     known = next((q for q in questions().get(req.ticker, []) if q["question"] == req.question.strip()), None)
     if known:
@@ -128,8 +130,161 @@ def ask(req: Ask):
     return out
 
 
+SUGGEST_PROMPT = """A user asked a question about {company}'s 10-K (fiscal year {fy}), and the search
+over that filing could not answer it. The system answers questions with a single number
+printed in the filing (revenue, margins, cash, debt, R&D, headcount, segment sales...).
+
+User's question: {question}
+
+Excerpts the search found (page: start of text):
+{excerpts}
+
+Write:
+- reply: 1-2 friendly sentences saying why this can't be answered from this one filing
+  (e.g. it asks for an opinion or a prediction, or about a different company, or the number
+  simply isn't in these pages). No apology paragraphs.
+- suggestions: 3 short questions about {company} that this filing CAN answer with a number,
+  as close as possible to what the user seems to want (for "is it trending well?" suggest
+  growth in revenue, net income, margins). Use the excerpts for ideas.
+Call the company by its everyday name (Microsoft, not MICROSOFT CORPORATION)."""
+
+SUGGEST_SCHEMA = {"type": "object", "properties": {
+    "reply": {"type": "string"},
+    "suggestions": {"type": "array", "items": {"type": "string"}}},
+    "required": ["reply", "suggestions"]}
+
+
+def suggest(question, ticker, hits):
+    """Only when the answer step abstains: one small Gemini call that explains why and offers
+    questions this filing can answer, plus a code check for companies the question names that
+    are not the one selected (asking about Apple with Microsoft selected)."""
+    other = [t for t in mh_agent.detect_tickers(question) if t != ticker]
+    c = mh_agent.companies()[ticker]
+    out = {"other_tickers": [{"ticker": t, "name": mh_agent.companies()[t]["name"]} for t in other],
+           "multi_company": len(set(other) | {ticker}) > 1 and bool(other)}
+    try:
+        mh_agent.check_budget()
+        meter = mh_agent.Meter()
+        resp = rag.genai_client().models.generate_content(
+            model=mh_agent.MODEL,
+            contents=SUGGEST_PROMPT.format(
+                company=c["name"], fy=c["fy_end"], question=question,
+                excerpts="\n".join(f"p.{h['page']}: {' '.join(h['text'].split())[:300]}" for h in hits)),
+            config=rag.types.GenerateContentConfig(
+                temperature=0.3, response_mime_type="application/json", response_json_schema=SUGGEST_SCHEMA,
+                thinking_config=rag.types.ThinkingConfig(thinking_budget=0)))
+        meter.add(resp)
+        mh_agent.record_spend(meter.usd)
+        out.update(json.loads(resp.text))
+        out["suggestions"] = out["suggestions"][:3]
+    except Exception as e:  # noqa: BLE001  (the page still shows the plain "not found")
+        out.update(reply=None, suggestions=[], error=f"{type(e).__name__}: {e}")
+    return out
+
+
 @app.get("/pdf/{ticker}")
 def pdf(ticker: str):
     check_ticker(ticker)
     return FileResponse(DATA / ticker / "10k.pdf", media_type="application/pdf",
                         headers={"Content-Disposition": f'inline; filename="{ticker}-10k.pdf"'})
+
+
+# ---- step 6: the multi-step agent, live --------------------------------------
+
+import mh_agent  # noqa: E402
+from fastapi.responses import StreamingResponse  # noqa: E402
+
+
+@lru_cache(maxsize=1)
+def mh_questions():
+    return {q["id"]: q for q in json.loads((RESULTS / "mh_questions.json").read_text())}
+
+
+@app.get("/agent")
+def agent_page():
+    return FileResponse(Path(__file__).parent / "web" / "agent.html")
+
+
+@app.get("/api/mh/questions")
+def mh_list():
+    return [{"id": q["id"], "kind": q["kind"], "question": q["question"]} for q in mh_questions().values()]
+
+
+@app.get("/api/mh/status")
+def mh_status():
+    return {"spent_today": round(mh_agent.spent_today(), 4), "daily_cap": mh_agent.DAILY_CAP_USD,
+            "max_tool_calls": mh_agent.MAX_TOOL_CALLS, "companies": len(mh_agent.companies())}
+
+
+@app.get("/api/mh/stream")
+def mh_stream(design: str, q: str, qid: str | None = None, review: int = 0):
+    """Server-sent events: one `data:` line per step, as the agent or pipeline takes it.
+    A question from the test set (qid) is graded against its official answer at the end."""
+    if design not in ("agent", "pipeline", "langgraph", "routed"):
+        raise HTTPException(400, "design must be agent, pipeline, langgraph or routed")
+    q = q.strip()[:500]
+    if not q:
+        raise HTTPException(400, "ask a question")
+    known = mh_questions().get(qid) if qid else None
+    tickers = known["tickers"] if (known and design == "pipeline") else None
+
+    def events():
+        try:
+            if design == "langgraph":      # needs .lc_venv (LangGraph + LangChain); imported on first use
+                import mh_langgraph
+                gen = mh_langgraph.run_langgraph(q, review=bool(review))
+            elif design == "routed":       # step 10: trained router -> code / light (Flash, thinking off) / agent
+                import routed
+                gen = routed.run_routed(q)
+            else:
+                gen = mh_agent.run_agent(q) if design == "agent" else mh_agent.run_pipeline(q, tickers)
+            for ev in gen:
+                if ev["type"] == "answer" and known:
+                    ev["grade"] = mh_agent.grade(ev, known)
+                    ev["official"] = {"answer": known["answer"], "unit": known["unit"],
+                                      "winner": known["winner"], "inputs": known["inputs"]}
+                yield f"data: {json.dumps(ev, default=str)}\n\n"
+        except mh_agent.OverBudget as e:
+            yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# ---- step 7: chat with follow-ups, two designs side by side ----------------------
+
+@app.get("/chat")
+def chat_page():
+    return FileResponse(Path(__file__).parent / "web" / "chat.html")
+
+
+@app.post("/api/chat/new")
+def chat_new():
+    import mh_chat
+    return {"sid": mh_chat.new_session()}
+
+
+@app.get("/api/chat/stream")
+def chat_stream(design: str, sid: str, m: str, memory: str = "summary"):
+    """One chat turn as server-sent events. Both designs share the session id, so they
+    see the same conversation; each keeps its own memory of it (see mh_chat.py)."""
+    import mh_chat
+    if design not in ("rewrite", "memory"):
+        raise HTTPException(400, "design must be rewrite or memory")
+    if memory not in ("summary", "window", "full"):
+        raise HTTPException(400, "memory must be summary, window or full")
+    m = m.strip()[:500]
+    if not m or not sid.isalnum():
+        raise HTTPException(400, "bad message or session")
+
+    def events():
+        try:
+            for ev in mh_chat.turn(design, sid, m, memory):
+                yield f"data: {json.dumps(ev, default=str)}\n\n"
+        except mh_agent.OverBudget as e:
+            yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

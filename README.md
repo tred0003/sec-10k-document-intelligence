@@ -45,7 +45,49 @@ The LlamaIndex build uses its own page-sized chunks, not the 25,552-chunk index 
 Why LlamaIndex won: when I loaded my own chunks into LlamaIndex (`li_ours`), it scored exactly the
 same as my hand-built pipeline. So the gain came from its bigger, roughly page-sized default chunks.
 
-Total cloud cost for the whole project: about $10. About $0.003 per question answered.
+Total cloud cost for the extraction and RAG work: about $10. About $0.003 per question answered.
+
+**Multi-step questions, agents and a trained router** — 42 questions that need more than one
+number (margins, year-over-year change, two-company comparisons), graded against XBRL.
+
+| System (42 multi-step questions) | Correct | Cost / question | Median time |
+|---|---|---|---|
+| LangGraph agent (search, read page, calculator tools) | 39/42 | $0.0108 | 7.2 s |
+| **Trained router → code / light model / agent** | **39/42** | **$0.0042** | 4.9 s |
+
+The router sends each question to the cheapest path that can answer it. Plain Python over the
+numbers `extract.py` already pulled answered 20 of the 42 for $0 (18 right; both misses were wrong
+extracted numbers). It uses the system's own extraction, not the XBRL answer key, so the grading
+stays honest. Picking the router, on 330 questions about 12 companies held out of training:
+
+| Router | Correct route | Too cheap* | API call? |
+|---|---|---|---|
+| Keyword rules (baseline) | 89.1% | 8 | no |
+| Logistic regression on embeddings | 97.6% | 3 | yes |
+| **XGBoost on 16 hand-made features** | **98.8%** | **1** | **no, ~1 ms** |
+| XGBoost on embeddings + features | 97.6% | 1 | yes |
+| Gemini Flash-Lite asked to pick | 75.1% | 8 | yes |
+
+\*Too cheap = a question that needs the agent sent to a cheaper path, the mistake that costs a
+wrong answer. The training set is 476 real questions plus 930 phrased by Gemini from specs whose
+route is fixed in code. The real questions are uniformly worded, so 98.8% is likely optimistic for
+what people type.
+
+**Two things measured and kept, one measured and turned off:**
+
+- *Chat memory.* The chat agent re-sends its whole history each turn. Before each turn it now counts
+  tokens (Gemini `count_tokens`, within a few hundred of the bill) and past 12,000 replaces older
+  turns with a summary that keeps every number and citation. On a 6-turn script whose last turn
+  refers back to turn 1: keep everything $0.129, drop old turns $0.088 (right, but re-searched
+  7 times), **summarize $0.075** (right, 1 tool call).
+- *Light model.* On 88 single-company facts: Flash-Lite 77 right at $0.0018, **Flash with thinking
+  off 81 at $0.0032** (the router's light path), Flash with thinking 84 at $0.0049.
+- *A reviewer loop, off by default.* Gemini 2.5 Pro scored each answer against the evidence and sent
+  it back for revision below 8/10. On 32 questions run both ways it fixed 0, broke 2 right answers,
+  passed the one wrong answer with 10/10, and cost 2.7×. It reads the same evidence as the agent, so
+  it shares its blind spots.
+
+Total cloud cost including the agent work: about $15.
 
 ## How it works
 
@@ -80,6 +122,18 @@ A failed check routes the value to a review queue instead of returning it.
 cites exactly one page. Gemini must answer with the page number and a verbatim quote; code
 verifies the quote is on that page and contains the number, or the answer is flagged.
 
+**Agents and chat** (`mh_agent.py`, `mh_langgraph.py`, `mh_chat.py`): the same multi-step agent
+built twice, as a hand-written tool loop and as a LangGraph `StateGraph` with a forced final answer
+and a tool-call cap, plus a one-search-per-company pipeline to compare against. The chat page
+runs two designs side by side: rewrite each follow-up into a standalone question (now routed),
+or an agent with a LangGraph checkpointer and the memory node above. A `stock_price` tool (Yahoo
+Finance) lets the agent compare a filing with the stock's move since it was filed.
+
+**Router** (`router_data.py`, `router.py`, `routed.py`): code path = find the companies and the
+measure, look up extracted values, do the math in Python; light path = one search + one Flash call;
+both hand the question up to the agent when they can't parse it, a value wasn't extracted, or the
+passages don't hold the answer.
+
 ## What the checks still miss
 
 - Wrong entity. For Citi, the router picked the "Condensed Parent Company Only" statements. Wrong
@@ -103,7 +157,13 @@ verifies the quote is on that page and contains the number, or the answer is fla
 | `index.py` | Chunk, embed, load to BigQuery |
 | `rag.py`, `rag_eval.py` | Retrieval modes, cited answers, evaluation |
 | `llamaindex_rag.py` | The same Q&A rebuilt in LlamaIndex, scored on the same questions |
-| `app.py`, `web/` | Local web page: extracted vs official numbers, ask a question, open the cited PDF page |
+| `mh_questions.py`, `mh_agent.py` | 42 multi-step questions; hand-built agent and pipeline, shared tools, cost cap |
+| `mh_langgraph.py` | The agent in LangGraph: memory node (token count + summary), optional reviewer node |
+| `mh_chat.py`, `prices.py` | Follow-up chat (rewrite vs checkpointer memory); Yahoo Finance prices tool |
+| `router_data.py`, `router.py` | Router training data; five routers compared, the winner saved to `models/router.joblib` |
+| `routed.py`, `routed_eval.py` | Code / light / agent paths with hand-ups; end-to-end cost and accuracy |
+| `chat_memory_eval.py`, `review_eval.py` | The memory-strategy and reviewer experiments |
+| `app.py`, `web/` | Local web pages: single filing (`/`), agents vs pipeline vs routed (`/agent`), chat (`/chat`) |
 | `results/` | Every score and report quoted above |
 | `tests/` | Offline tests of the checks and scoring rules |
 
@@ -134,6 +194,11 @@ python rag_eval.py answers dense_rank
 python llamaindex_rag.py build
 python llamaindex_rag.py retrieval
 python llamaindex_rag.py answers li_rank
+python mh_questions.py                   # multi-step questions
+python router_data.py                    # router training data (a few cents of Gemini)
+python router.py                         # compare routers, save the winner
+python routed_eval.py                    # routed vs agent vs Ask box (about $2; set SEC_DAILY_CAP)
+python chat_memory_eval.py
 uvicorn app:app --port 8080
 ```
 
@@ -143,7 +208,8 @@ systems. SEC requests use a generic User-Agent; set your own contact address the
 ## Tech
 
 Python · Google Document AI (Layout Parser) · Gemini 2.5 Flash · Vertex AI text embeddings ·
-Vertex AI Ranking API · BigQuery vector search · LlamaIndex · FastAPI · pypdf · rank-bm25
+Vertex AI Ranking API · BigQuery vector search · LlamaIndex · LangGraph · LangChain ·
+XGBoost · scikit-learn · FastAPI · pypdf · rank-bm25
 
 Claude Code wrote most of the code. I wrote the specs, designed the evals and checks, and reviewed the
 changes. MIT licensed.

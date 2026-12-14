@@ -1,0 +1,21 @@
+== multi-step questions
+  routed     39/42  right   $0.1747 total   $0.00416/question   median 4.9s
+  agent      39/42  right   $0.4539 total   $0.01081/question   median 7.2s
+  routed     39/42  right   $0.1747 total   (same 42 questions as agent)
+  routed: (router said -> answered by): right/n
+     agent -> agent: 20/21
+     code -> agent: 1/1
+     code -> code: 18/20
+  escalations (1): DIS operating_income or revenue was not extracted
+
+== single-company questions
+  routed     77/88  right   $0.1545 total   $0.00176/question   median 2.1s
+  routed_flash0  81/88  right   $0.2769 total   $0.00315/question   median 2.5s
+  agent      17/30  right   $0.1410 total   $0.00470/question   median 4.8s
+  routed     24/30  right   $0.0506 total   (same 30 questions as agent)
+  flash_rag  84/88  right   $0.4273 total   $0.00486/question   median 5.5s
+  routed     77/88  right   $0.1545 total   (same 88 questions as flash_rag)
+  routed: (router said -> answered by): right/n
+     light -> agent: 2/2
+     light -> light: 75/86
+  escalations (2): Flash-Lite found no answer in the top passages

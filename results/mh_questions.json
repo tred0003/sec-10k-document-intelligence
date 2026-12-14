@@ -1,0 +1,652 @@
+[
+ {
+  "id": "ratio-AAPL-0",
+  "kind": "ratio",
+  "tickers": [
+   "AAPL"
+  ],
+  "question": "What was Apple Inc.'s net profit margin (net income as a percentage of revenue) for the fiscal year ended 2025-09-27?",
+  "answer": 26.9151,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 112010000000,
+   "revenue": 416161000000
+  }
+ },
+ {
+  "id": "ratio-NVDA-1",
+  "kind": "ratio",
+  "tickers": [
+   "NVDA"
+  ],
+  "question": "What was NVIDIA CORP's operating margin (operating income as a percentage of revenue) for the fiscal year ended 2026-01-25?",
+  "answer": 60.3817,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "operating_income": 130387000000,
+   "revenue": 215938000000
+  }
+ },
+ {
+  "id": "ratio-COST-2",
+  "kind": "ratio",
+  "tickers": [
+   "COST"
+  ],
+  "question": "What was COSTCO WHOLESALE CORP /NEW's net profit margin (net income as a percentage of revenue) for the fiscal year ended 2026-08-30?",
+  "answer": 3.0433,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 9226000000,
+   "revenue": 303154000000
+  }
+ },
+ {
+  "id": "ratio-NKE-3",
+  "kind": "ratio",
+  "tickers": [
+   "NKE"
+  ],
+  "question": "What was NIKE, Inc.'s net profit margin (net income as a percentage of revenue) for the fiscal year ended 2026-05-31?",
+  "answer": 6.6986,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 3108000000,
+   "revenue": 46398000000
+  }
+ },
+ {
+  "id": "ratio-DIS-4",
+  "kind": "ratio",
+  "tickers": [
+   "DIS"
+  ],
+  "question": "What was WALT DISNEY CO/'s operating margin (operating income as a percentage of revenue) for the fiscal year ended 2025-09-27?",
+  "answer": 18.5872,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "operating_income": 17551000000,
+   "revenue": 94425000000
+  }
+ },
+ {
+  "id": "ratio-CAT-5",
+  "kind": "ratio",
+  "tickers": [
+   "CAT"
+  ],
+  "question": "What was CATERPILLAR INC's research and development spending as a percentage of revenue for the fiscal year ended 2025-12-31?",
+  "answer": 3.178,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "rnd": 2148000000,
+   "revenue": 67589000000
+  }
+ },
+ {
+  "id": "ratio-LULU-6",
+  "kind": "ratio",
+  "tickers": [
+   "LULU"
+  ],
+  "question": "What was lululemon athletica inc.'s net profit margin (net income as a percentage of revenue) for the fiscal year ended 2026-02-01?",
+  "answer": 14.2235,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 1579183000,
+   "revenue": 11102600000
+  }
+ },
+ {
+  "id": "ratio-HD-7",
+  "kind": "ratio",
+  "tickers": [
+   "HD"
+  ],
+  "question": "What was The Home Depot, Inc.'s operating margin (operating income as a percentage of revenue) for the fiscal year ended 2026-02-01?",
+  "answer": 12.685,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "operating_income": 20890000000,
+   "revenue": 164683000000
+  }
+ },
+ {
+  "id": "ratio-MCD-8",
+  "kind": "ratio",
+  "tickers": [
+   "MCD"
+  ],
+  "question": "What was McDONALD\u2019S CORPORATION's net profit margin (net income as a percentage of revenue) for the fiscal year ended 2025-12-31?",
+  "answer": 31.8505,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 8563000000,
+   "revenue": 26885000000
+  }
+ },
+ {
+  "id": "ratio-ADBE-9",
+  "kind": "ratio",
+  "tickers": [
+   "ADBE"
+  ],
+  "question": "What was ADOBE INC.'s net profit margin (net income as a percentage of revenue) for the fiscal year ended 2025-11-28?",
+  "answer": 29.9971,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": 7130000000,
+   "revenue": 23769000000
+  }
+ },
+ {
+  "id": "ratio-INTC-10",
+  "kind": "ratio",
+  "tickers": [
+   "INTC"
+  ],
+  "question": "What was Intel Corporation's operating margin (operating income as a percentage of revenue) for the fiscal year ended 2025-12-27?",
+  "answer": -4.189,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "operating_income": -2214000000,
+   "revenue": 52853000000
+  }
+ },
+ {
+  "id": "ratio-F-11",
+  "kind": "ratio",
+  "tickers": [
+   "F"
+  ],
+  "question": "What was Ford Motor Co's net profit margin (net income as a percentage of revenue) for the fiscal year ended 2025-12-31?",
+  "answer": -4.3585,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "net_income": -8162000000,
+   "revenue": 187267000000
+  }
+ },
+ {
+  "id": "yoy-MSFT-12",
+  "kind": "yoy",
+  "tickers": [
+   "MSFT"
+  ],
+  "question": "By what percentage did MICROSOFT CORPORATION's revenue change from the prior fiscal year to the fiscal year ended 2026-06-30? (Negative if it fell.)",
+  "answer": 17.7887,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 331839000000,
+   "prior": 281724000000
+  }
+ },
+ {
+  "id": "yoy-AMZN-13",
+  "kind": "yoy",
+  "tickers": [
+   "AMZN"
+  ],
+  "question": "By what percentage did AMAZON.COM, INC.'s net income change from the prior fiscal year to the fiscal year ended 2025-12-31? (Negative if it fell.)",
+  "answer": 31.093,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 77670000000,
+   "prior": 59248000000
+  }
+ },
+ {
+  "id": "yoy-WMT-14",
+  "kind": "yoy",
+  "tickers": [
+   "WMT"
+  ],
+  "question": "By what percentage did Walmart Inc.'s operating income change from the prior fiscal year to the fiscal year ended 2026-01-31? (Negative if it fell.)",
+  "answer": 1.6253,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 29825000000,
+   "prior": 29348000000
+  }
+ },
+ {
+  "id": "yoy-PEP-15",
+  "kind": "yoy",
+  "tickers": [
+   "PEP"
+  ],
+  "question": "By what percentage did PEPSICO INC's revenue change from the prior fiscal year to the fiscal year ended 2025-12-27? (Negative if it fell.)",
+  "answer": 2.2547,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 93925000000,
+   "prior": 91854000000
+  }
+ },
+ {
+  "id": "yoy-TGT-16",
+  "kind": "yoy",
+  "tickers": [
+   "TGT"
+  ],
+  "question": "By what percentage did Target Corporation's net income change from the prior fiscal year to the fiscal year ended 2026-01-31? (Negative if it fell.)",
+  "answer": -9.4353,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 3705000000,
+   "prior": 4091000000
+  }
+ },
+ {
+  "id": "yoy-NFLX-17",
+  "kind": "yoy",
+  "tickers": [
+   "NFLX"
+  ],
+  "question": "By what percentage did Netflix, Inc.'s revenue change from the prior fiscal year to the fiscal year ended 2025-12-31? (Negative if it fell.)",
+  "answer": 15.8511,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 45183036000,
+   "prior": 39000966000
+  }
+ },
+ {
+  "id": "yoy-DE-18",
+  "kind": "yoy",
+  "tickers": [
+   "DE"
+  ],
+  "question": "By what percentage did DEERE & CO's net income change from the prior fiscal year to the fiscal year ended 2025-11-02? (Negative if it fell.)",
+  "answer": -29.1972,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 5027000000,
+   "prior": 7100000000
+  }
+ },
+ {
+  "id": "yoy-LMT-19",
+  "kind": "yoy",
+  "tickers": [
+   "LMT"
+  ],
+  "question": "By what percentage did LOCKHEED MARTIN CORPORATION's operating income change from the prior fiscal year to the fiscal year ended 2025-12-31? (Negative if it fell.)",
+  "answer": 10.2381,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 7731000000,
+   "prior": 7013000000
+  }
+ },
+ {
+  "id": "yoy-CVS-20",
+  "kind": "yoy",
+  "tickers": [
+   "CVS"
+  ],
+  "question": "By what percentage did CVS HEALTH CORPORATION's revenue change from the prior fiscal year to the fiscal year ended 2025-12-31? (Negative if it fell.)",
+  "answer": 7.848,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 402067000000,
+   "prior": 372809000000
+  }
+ },
+ {
+  "id": "yoy-META-21",
+  "kind": "yoy",
+  "tickers": [
+   "META"
+  ],
+  "question": "By what percentage did Meta Platforms, Inc.'s net income change from the prior fiscal year to the fiscal year ended 2025-12-31? (Negative if it fell.)",
+  "answer": -3.05,
+  "unit": "percent",
+  "winner": null,
+  "inputs": {
+   "current": 60458000000,
+   "prior": 62360000000
+  }
+ },
+ {
+  "id": "pair_amt-MRK-LLY-22",
+  "kind": "pair_amt",
+  "tickers": [
+   "MRK",
+   "LLY"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, Merck\u00a0& Co., Inc. (fiscal year ended 2025-12-31) or ELI LILLY AND COMPANY (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 2452.0,
+  "unit": "usd_millions",
+  "winner": "MRK",
+  "inputs": {
+   "MRK": 15789000000,
+   "LLY": 13337000000
+  }
+ },
+ {
+  "id": "pair_amt-PFE-BMY-23",
+  "kind": "pair_amt",
+  "tickers": [
+   "PFE",
+   "BMY"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, PFIZER INC (fiscal year ended 2025-12-31) or BRISTOL-MYERS SQUIBB COMPANY (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 486.0,
+  "unit": "usd_millions",
+  "winner": "PFE",
+  "inputs": {
+   "PFE": 10437000000,
+   "BMY": 9951000000
+  }
+ },
+ {
+  "id": "pair_amt-GOOGL-META-24",
+  "kind": "pair_amt",
+  "tickers": [
+   "GOOGL",
+   "META"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, Alphabet Inc. (fiscal year ended 2025-12-31) or Meta Platforms, Inc. (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 3715.0,
+  "unit": "usd_millions",
+  "winner": "GOOGL",
+  "inputs": {
+   "GOOGL": 61087000000,
+   "META": 57372000000
+  }
+ },
+ {
+  "id": "pair_amt-AAPL-MSFT-25",
+  "kind": "pair_amt",
+  "tickers": [
+   "AAPL",
+   "MSFT"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, Apple Inc. (fiscal year ended 2025-09-27) or MICROSOFT CORPORATION (fiscal year ended 2026-06-30), and how much more, in millions of dollars?",
+  "answer": 1012.0,
+  "unit": "usd_millions",
+  "winner": "MSFT",
+  "inputs": {
+   "AAPL": 34550000000,
+   "MSFT": 35562000000
+  }
+ },
+ {
+  "id": "pair_amt-AMGN-BMY-26",
+  "kind": "pair_amt",
+  "tickers": [
+   "AMGN",
+   "BMY"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, Amgen Inc. (fiscal year ended 2025-12-31) or BRISTOL-MYERS SQUIBB COMPANY (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 2679.0,
+  "unit": "usd_millions",
+  "winner": "BMY",
+  "inputs": {
+   "AMGN": 7272000000,
+   "BMY": 9951000000
+  }
+ },
+ {
+  "id": "pair_amt-ORCL-INTC-27",
+  "kind": "pair_amt",
+  "tickers": [
+   "ORCL",
+   "INTC"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, Oracle Corporation (fiscal year ended 2026-05-31) or Intel Corporation (fiscal year ended 2025-12-27), and how much more, in millions of dollars?",
+  "answer": 3502.0,
+  "unit": "usd_millions",
+  "winner": "INTC",
+  "inputs": {
+   "ORCL": 10272000000,
+   "INTC": 13774000000
+  }
+ },
+ {
+  "id": "pair_amt-NVDA-INTC-28",
+  "kind": "pair_amt",
+  "tickers": [
+   "NVDA",
+   "INTC"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, NVIDIA CORP (fiscal year ended 2026-01-25) or Intel Corporation (fiscal year ended 2025-12-27), and how much more, in millions of dollars?",
+  "answer": 4723.0,
+  "unit": "usd_millions",
+  "winner": "NVDA",
+  "inputs": {
+   "NVDA": 18497000000,
+   "INTC": 13774000000
+  }
+ },
+ {
+  "id": "pair_amt-MSFT-GOOGL-29",
+  "kind": "pair_amt",
+  "tickers": [
+   "MSFT",
+   "GOOGL"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, MICROSOFT CORPORATION (fiscal year ended 2026-06-30) or Alphabet Inc. (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 25525.0,
+  "unit": "usd_millions",
+  "winner": "GOOGL",
+  "inputs": {
+   "MSFT": 35562000000,
+   "GOOGL": 61087000000
+  }
+ },
+ {
+  "id": "pair_amt-ABT-AMGN-30",
+  "kind": "pair_amt",
+  "tickers": [
+   "ABT",
+   "AMGN"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, ABBOTT LABORATORIES (fiscal year ended 2025-12-31) or Amgen Inc. (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 4330.0,
+  "unit": "usd_millions",
+  "winner": "AMGN",
+  "inputs": {
+   "ABT": 2942000000,
+   "AMGN": 7272000000
+  }
+ },
+ {
+  "id": "pair_amt-BA-LMT-31",
+  "kind": "pair_amt",
+  "tickers": [
+   "BA",
+   "LMT"
+  ],
+  "question": "Which company spent more on research and development in its most recent fiscal year, THE BOEING COMPANY (fiscal year ended 2025-12-31) or LOCKHEED MARTIN CORPORATION (fiscal year ended 2025-12-31), and how much more, in millions of dollars?",
+  "answer": 1615.0,
+  "unit": "usd_millions",
+  "winner": "BA",
+  "inputs": {
+   "BA": 3615000000,
+   "LMT": 2000000000
+  }
+ },
+ {
+  "id": "pair_ratio-KO-PEP-32",
+  "kind": "pair_ratio",
+  "tickers": [
+   "KO",
+   "PEP"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, COCA COLA CO (fiscal year ended 2025-12-31) or PEPSICO INC (fiscal year ended 2025-12-27), and by how many percentage points?",
+  "answer": 16.4644,
+  "unit": "points",
+  "winner": "KO",
+  "inputs": {
+   "KO": 28.706,
+   "PEP": 12.242
+  }
+ },
+ {
+  "id": "pair_ratio-HD-LOW-33",
+  "kind": "pair_ratio",
+  "tickers": [
+   "HD",
+   "LOW"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, The Home Depot, Inc. (fiscal year ended 2026-02-01) or LOWES COMPANIES INC (fiscal year ended 2026-01-30), and by how many percentage points?",
+  "answer": 0.9183,
+  "unit": "points",
+  "winner": "HD",
+  "inputs": {
+   "HD": 12.685,
+   "LOW": 11.767
+  }
+ },
+ {
+  "id": "pair_ratio-WMT-TGT-34",
+  "kind": "pair_ratio",
+  "tickers": [
+   "WMT",
+   "TGT"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, Walmart Inc. (fiscal year ended 2026-01-31) or Target Corporation (fiscal year ended 2026-01-31), and by how many percentage points?",
+  "answer": 0.7015,
+  "unit": "points",
+  "winner": "TGT",
+  "inputs": {
+   "WMT": 4.182,
+   "TGT": 4.884
+  }
+ },
+ {
+  "id": "pair_ratio-COST-WMT-35",
+  "kind": "pair_ratio",
+  "tickers": [
+   "COST",
+   "WMT"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, COSTCO WHOLESALE CORP /NEW (fiscal year ended 2026-08-30) or Walmart Inc. (fiscal year ended 2026-01-31), and by how many percentage points?",
+  "answer": 0.3276,
+  "unit": "points",
+  "winner": "WMT",
+  "inputs": {
+   "COST": 3.854,
+   "WMT": 4.182
+  }
+ },
+ {
+  "id": "pair_ratio-UPS-F-36",
+  "kind": "pair_ratio",
+  "tickers": [
+   "UPS",
+   "F"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, UNITED PARCEL SERVICE INC (fiscal year ended 2025-12-31) or Ford Motor Co (fiscal year ended 2025-12-31), and by how many percentage points?",
+  "answer": 13.7693,
+  "unit": "points",
+  "winner": "UPS",
+  "inputs": {
+   "UPS": 8.873,
+   "F": -4.896
+  }
+ },
+ {
+  "id": "pair_ratio-MSFT-AAPL-37",
+  "kind": "pair_ratio",
+  "tickers": [
+   "MSFT",
+   "AAPL"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, MICROSOFT CORPORATION (fiscal year ended 2026-06-30) or Apple Inc. (fiscal year ended 2025-09-27), and by how many percentage points?",
+  "answer": 14.81,
+  "unit": "points",
+  "winner": "MSFT",
+  "inputs": {
+   "MSFT": 46.781,
+   "AAPL": 31.971
+  }
+ },
+ {
+  "id": "pair_ratio-GOOGL-META-38",
+  "kind": "pair_ratio",
+  "tickers": [
+   "GOOGL",
+   "META"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, Alphabet Inc. (fiscal year ended 2025-12-31) or Meta Platforms, Inc. (fiscal year ended 2025-12-31), and by how many percentage points?",
+  "answer": 9.4052,
+  "unit": "points",
+  "winner": "META",
+  "inputs": {
+   "GOOGL": 32.033,
+   "META": 41.438
+  }
+ },
+ {
+  "id": "pair_ratio-NVDA-INTC-39",
+  "kind": "pair_ratio",
+  "tickers": [
+   "NVDA",
+   "INTC"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, NVIDIA CORP (fiscal year ended 2026-01-25) or Intel Corporation (fiscal year ended 2025-12-27), and by how many percentage points?",
+  "answer": 64.5707,
+  "unit": "points",
+  "winner": "NVDA",
+  "inputs": {
+   "NVDA": 60.382,
+   "INTC": -4.189
+  }
+ },
+ {
+  "id": "pair_ratio-ADBE-CRM-40",
+  "kind": "pair_ratio",
+  "tickers": [
+   "ADBE",
+   "CRM"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, ADOBE INC. (fiscal year ended 2025-11-28) or Salesforce, Inc. (fiscal year ended 2026-01-31), and by how many percentage points?",
+  "answer": 16.5649,
+  "unit": "points",
+  "winner": "ADBE",
+  "inputs": {
+   "ADBE": 36.628,
+   "CRM": 20.063
+  }
+ },
+ {
+  "id": "pair_ratio-LMT-BA-41",
+  "kind": "pair_ratio",
+  "tickers": [
+   "LMT",
+   "BA"
+  ],
+  "question": "Which company had the higher operating margin (operating income as a percentage of revenue) in its most recent fiscal year, LOCKHEED MARTIN CORPORATION (fiscal year ended 2025-12-31) or THE BOEING COMPANY (fiscal year ended 2025-12-31), and by how many percentage points?",
+  "answer": 5.5162,
+  "unit": "points",
+  "winner": "LMT",
+  "inputs": {
+   "LMT": 10.301,
+   "BA": 4.785
+  }
+ }
+]

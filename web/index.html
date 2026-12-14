@@ -195,6 +195,22 @@ async function ask(withAnswer) {
           : `<span class="pill correct">quote found on the cited page, number in the quote</span>`;
       } else {
         html += `<div class="answer">Not found</div><div class="muted">Gemini said the retrieved excerpts don't contain the answer, so it abstained instead of guessing.</div>`;
+        const hp = d.help || {};
+        if (hp.other_tickers && hp.other_tickers.length) {
+          html += `<p>You asked about ${hp.other_tickers.map(o => `<b>${esc(o.name)}</b>`).join(", ")}, but this box only searches
+            <b>${esc(current)}</b>'s filing. ${hp.other_tickers.map(o =>
+            `<button class="ghost" onclick="switchAsk('${o.ticker}')">Ask this on ${o.ticker}</button>`).join(" ")}</p>`;
+        }
+        if (hp.multi_company || /\b(compare|vs|versus|other compan|following)\b/i.test(question)) {
+          html += `<p class="muted">Comparing companies or asking follow-ups? That's what the
+            <a href="/chat">chat page</a> does (and <a href="/agent">/agent</a> for one-shot multi-company questions).</p>`;
+        }
+        if (hp.reply) html += `<p>${esc(hp.reply)}</p>`;
+        if (hp.suggestions && hp.suggestions.length) {
+          html += `<p class="muted" style="margin-bottom:4px">Questions this filing can answer:</p>` +
+            hp.suggestions.map(s => `<button class="ghost" style="margin:2px 4px 2px 0"
+              onclick="$('#q').value=this.textContent; ask(true)">${esc(s)}</button>`).join("");
+        }
       }
     }
     if (d.official != null) {
@@ -216,6 +232,12 @@ async function ask(withAnswer) {
   } finally {
     $("#go").disabled = $("#search").disabled = false;
   }
+}
+async function switchAsk(t) {   // keep the question, move to the company it names, ask again
+  const q = $("#q").value;
+  await openCo(t);
+  $("#q").value = q;
+  ask(true);
 }
 init();
 </script>

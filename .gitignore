@@ -2,3 +2,7 @@ data/
 __pycache__/
 .env
 *.pyc
+results/web.log
+results/agent_spend.json
+results/router_emb_cache.json
+.lc_venv/
