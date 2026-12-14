@@ -84,31 +84,45 @@ def company_lines() -> str:
                      for c in companies().values())
 
 
-_ALIASES = {"google": "GOOGL", "alphabet": "GOOGL", "facebook": "META", "coke": "KO",
+_ALIASES = {"google": "GOOGL", "goog": "GOOGL", "alphabet": "GOOGL", "facebook": "META", "coke": "KO",
             "coca-cola": "KO", "pepsi": "PEP", "j&j": "JNJ", "lilly": "LLY", "exxon": "XOM",
             "home depot": "HD", "lowe's": "LOW", "lowes": "LOW", "mcdonald": "MCD",
             "under armour": "UAA", "dick's": "DKS", "draftkings": "DKNG", "live nation": "LYV",
             "u.s. bancorp": "USB", "us bancorp": "USB", "knicks": "MSGS", "msg sports": "MSGS",
-            "knickerbockers": "MSGS"}
+            "knickerbockers": "MSGS", "disney": "DIS", "goldman": "GS", "morgan stanley": "MS",
+            "bank of america": "BAC", "wells fargo": "WFC", "citigroup": "C", "citi": "C",
+            "caterpillar": "CAT", "costco": "COST", "ford": "F", "boeing": "BA", "deere": "DE",
+            "united parcel": "UPS", "conocophillips": "COP"}
+
+
+WORD_TICKERS = {"BA", "C", "CAT", "COP", "COST", "DE", "DIS", "F", "GS", "HD", "LOW", "MS", "UPS"}
 
 
 def detect_tickers(question: str) -> list[str]:
     """For the pipeline: which companies does the question name? Code, not a model."""
-    q = question.lower().replace("\xa0", " ")       # "Merck\xa0& Co." in official names
-    q = re.sub(r"\\[a-z]{2}\\", " ", q)              # "U.S. BANCORP \DE\" (state code), not Deere's ticker
-    found = []
+    raw = question.replace("\xa0", " ")              # "Merck\xa0& Co." in official names
+    raw = re.sub(r"\\[A-Za-z]{2}\\", " ", raw)        # "U.S. BANCORP \DE\" (state code), not Deere's ticker
+    q = raw.lower()
+    pos: dict[str, int] = {}          # ticker -> where it is first named, so order follows the question
+
+    def hit(t: str, m) -> None:
+        if m and (t not in pos or m.start() < pos[t]):
+            pos[t] = m.start()
+
     for alias, t in _ALIASES.items():
-        if alias in q and t not in found:
-            found.append(t)
+        hit(t, re.search(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", q))
     for t, c in companies().items():
         # first word of the official name, punctuation as spaces ("AMAZON.COM" -> "amazon",
         # "BRISTOL-MYERS" -> "bristol"), skipping a leading "the"
         words = [w for w in re.sub(r"[^a-z0-9&]+", " ", c["name"].lower()).split() if w != "the"]
         first = words[0] if words else ""
-        if (re.search(rf"\b{t.lower()}\b", q) or (len(first) > 3 and re.search(rf"\b{re.escape(first)}\b", q))) \
-                and t not in found:
-            found.append(t)
-    return found
+        # Tickers that are also words (or 1-2 letters) count only in capitals: "cost of sales" is
+        # not Costco, "low or high" is not Lowe's. Others match in any case ("jpm cash?").
+        hit(t, re.search(rf"(?<![A-Za-z]){re.escape(t)}(?![A-Za-z])", raw) if t in WORD_TICKERS
+            else re.search(rf"\b{t.lower()}\b", q))
+        if len(first) > 3:
+            hit(t, re.search(rf"\b{re.escape(first)}\b", q))
+    return sorted(pos, key=pos.get)
 
 
 # ---- cost ------------------------------------------------------------------
@@ -133,16 +147,29 @@ class Meter:
                 "ranker_calls": self.rank_calls, "usd": round(self.usd, 5)}
 
 
+_SPEND_LOCK = threading.Lock()   # the web page runs four designs at once, each in its own thread
+
+
+def _read_spend() -> dict:
+    try:
+        return json.loads(SPEND.read_text()) if SPEND.exists() else {}
+    except ValueError:               # never seen with the lock + atomic write; don't kill a stream over it
+        return {}
+
+
 def spent_today() -> float:
-    d = json.loads(SPEND.read_text()) if SPEND.exists() else {}
-    return d.get(date.today().isoformat(), 0.0)
+    with _SPEND_LOCK:
+        return _read_spend().get(date.today().isoformat(), 0.0)
 
 
 def record_spend(usd: float) -> None:
-    d = json.loads(SPEND.read_text()) if SPEND.exists() else {}
-    k = date.today().isoformat()
-    d[k] = round(d.get(k, 0.0) + usd, 5)
-    SPEND.write_text(json.dumps(d, indent=1))
+    with _SPEND_LOCK:
+        d = _read_spend()
+        k = date.today().isoformat()
+        d[k] = round(d.get(k, 0.0) + usd, 5)
+        tmp = SPEND.with_suffix(".tmp")
+        tmp.write_text(json.dumps(d, indent=1))
+        os.replace(tmp, SPEND)
 
 
 def check_budget() -> None:

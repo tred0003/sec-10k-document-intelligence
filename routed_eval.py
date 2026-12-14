@@ -5,7 +5,10 @@ Questions (all graded against official XBRL values):
   single  the 88 single-company questions about the 12 companies the router never trained on
 
 Systems:
-  routed      router (trained on train companies only, so it is honest on these) -> code / light (Flash-Lite) /
+  routed      router trained on train companies only -> code / light (Flash-Lite) /
+              agent. Honest on the single-company set; the 42 multi-step questions are themselves in
+              the router's training data (31 in the train split), so their routing is partly in-sample.
+             
               agent, cheap paths escalate to the agent when unsure
   agent       the LangGraph agent for everything (reviewer off). For multi-step questions this
               reuses the reviewer-off runs saved by review_eval.py where they exist.

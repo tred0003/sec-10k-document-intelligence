@@ -27,7 +27,7 @@ The graph, drawn:
                      (every company, number and citation) inside the system message
           Past MAX_REQUEST_TOKENS even after that, the turn is refused, not sent.
   review  step 9, OFF by default (review_eval.py: on 32 questions it fixed 0 answers, broke 2,
-          and cost 2.7x; see results/review_eval.txt). A different model (Gemini 2.5 Pro) checks the submitted answer
+          and cost 2.8x; see results/review_eval.txt). A different model (Gemini 2.5 Pro) checks the submitted answer
           against the tool results: right numbers from the cited pages, right
           arithmetic, right company, answers the question. Structured output
           (a Pydantic model) gives a 1-10 score. Below PASS_SCORE its feedback goes
@@ -540,6 +540,14 @@ def run_langgraph(question: str, thread_id: str | None = None, checkpointer=None
         yield {"type": "error", "error": f"{type(e).__name__}: {e}"}
     finally:
         base.record_spend(meter.usd)
+        if chat:     # cut off after a tool call but before its result? Gemini would reject the thread
+            try:
+                msgs = graph.get_state(config).values.get("messages", [])
+                if msgs and isinstance(msgs[-1], AIMessage) and msgs[-1].tool_calls:
+                    graph.update_state(config, {"messages": [
+                        ToolMessage("cancelled", tool_call_id=c["id"], name=c["name"]) for c in msgs[-1].tool_calls]})
+            except Exception:  # noqa: BLE001
+                pass
     yield {"type": "done", "tool_calls": calls_made, "seconds": round(time.time() - t0, 1), **meter.summary()}
 
 

@@ -62,7 +62,7 @@ def report(rows: list[dict]) -> str:
              f"questions sent back at least once: {len(revised)}, right in the end: {len(revised_right)}",
              "",
              "Caution: the two runs also differ by ordinary run-to-run noise (the agent can pick different",
-             "searches each time), so a 1-2 question difference on 42 is not evidence either way."]
+             "searches each time), so a 1-2 question difference is not evidence either way."]
     first_scores = [on[i]["reviews"][0]["score"] for i in ids if on[i]["reviews"] and on[i]["reviews"][0]["score"]]
     if first_scores:
         right_s = [on[i]["reviews"][0]["score"] for i in ids if on[i]["reviews"] and on[i]["correct"] and not on[i]["revisions"]]

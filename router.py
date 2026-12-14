@@ -5,7 +5,7 @@ Contenders, all trained on the same rows and scored on the same held-out compani
   rules        keyword rules written by hand (the dumb baseline: what you'd ship without ML)
   lr_emb       logistic regression on the question's embedding (Vertex text-embedding-005,
                task CLASSIFICATION, 768 numbers that capture meaning)
-  xgb_feat     XGBoost on ~20 hand-made features (how many companies named, does it name one of
+  xgb_feat     XGBoost on 16 hand-made features (how many companies named, does it name one of
                the 9 extracted fields, growth / compare / ranking / stock / open-ended words...)
   xgb_both     XGBoost on embedding + features
   llm          Gemini 2.5 Flash-Lite, told the three routes and asked to pick (no training)

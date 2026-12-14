@@ -29,7 +29,6 @@ import joblib
 import numpy as np
 from google.genai import types
 
-import llamaindex_rag
 import mh_agent as base
 import rag
 import router
@@ -44,7 +43,7 @@ FLOOR = 0.5                              # router confidence below this -> agent
 
 # measure words -> (kind, field or ratio). Ratios first, then the longest field phrases first.
 MEASURES = [
-    (r"operating margin", ("ratio", "operating_margin")),
+    (r"(operating|\bop\.?) margin", ("ratio", "operating_margin")),
     (r"(net (profit )?margin|profit margin)", ("ratio", "net_margin")),
     (r"(return on equity|\broe\b)", ("ratio", "roe")),
     (r"(return on assets|\broa\b)", ("ratio", "roa")),
@@ -54,7 +53,7 @@ MEASURES = [
     (r"(operating income|operating profit|income from operations)", ("field", "operating_income")),
     (r"(diluted eps|earnings per share|\beps\b)", ("field", "eps_diluted")),
     (r"(net income|net profit|net earnings|bottom line|\bprofits?\b|\bearnings\b)", ("field", "net_income")),
-    (r"(total liabilities|\bliabilit\w+)", ("field", "total_liabilities")),
+    (r"(total liabilities|\bliab\w*)", ("field", "total_liabilities")),
     (r"(stockholders'?|shareholders'?)?\s*equity", ("field", "stockholders_equity")),
     (r"(total assets|\bassets\b)", ("field", "total_assets")),
     (r"(cash and cash equivalents|\bcash\b)", ("field", "cash")),
@@ -90,6 +89,20 @@ def classify(q: str, m: dict | None = None) -> dict:
             "probs": {r: round(float(x), 3) for r, x in zip(m["routes"], p)}, "ms": round(1000 * (time.time() - t0), 2)}
 
 
+# The code path only has the latest fiscal year's 9 totals. These mean "something else" -> hand up.
+OTHER_TIME_RX = router.GROWTH_RX[:-3] + r"|ago|previous|prior|earlier|quarter\w*|q[1-4])\b"
+MODIFIER_RX = (r"\b(gross|free cash|retained|pre-?tax|before (income )?tax\w*|cost of|debt|adjusted|non-gaap"
+               r"|segment\w*|per employee|capex|capital expenditure\w*|average|excluding|ex-)")
+
+
+def fiscal_years(tickers: list[str]) -> set[str]:
+    years = set()
+    for t in tickers:
+        meta = json.loads((base.DATA / t / "meta.json").read_text())
+        years.add(meta["period_end"][:4])
+    return years
+
+
 # ---- code route ----
 def parse(q: str) -> tuple[list[str], tuple[str, str] | None, str]:
     """(tickers, (kind, measure) or None, reason if it can't be parsed)."""
@@ -107,6 +120,17 @@ def parse(q: str) -> tuple[list[str], tuple[str, str] | None, str]:
         found = [m for m in found if m == ratios[0] or m[1] not in (num, den)]
     if not 1 <= len(tickers) <= 2:
         return tickers, None, f"names {len(tickers)} companies; code handles 1 or 2"
+    if re.search(OTHER_TIME_RX, q.lower()):
+        return tickers, None, "asks about another period; code has only the latest fiscal year"
+    other_years = set(re.findall(r"\b(?:19|20)\d\d\b", q)) - fiscal_years(tickers)
+    if other_years:
+        return tickers, None, f"mentions {', '.join(sorted(other_years))}, not the filing's fiscal year"
+    if re.search(router.OTHER_RX, q.lower()):
+        return tickers, None, "names a fact outside the 9 extracted ones (R&D, taxes, goodwill...)"
+    if re.search(MODIFIER_RX, q.lower()):
+        return tickers, None, "asks for a variant (gross, free cash, pre-tax...) code doesn't compute"
+    if len(tickers) == 1 and re.search(router.COMPARE_RX, q.lower()):
+        return tickers, None, "a comparison naming only 1 known company"
     if len(found) != 1:
         return tickers, None, "no measure it knows" if not found else \
             f"several measures ({', '.join(m[1] for m in found)}); code handles one"
@@ -165,6 +189,7 @@ def light_answer(q: str, meter: base.Meter, light: str = "flash0") -> dict:
     if len(tickers) != 1:
         return {"escalate": f"names {len(tickers)} companies; light handles exactly 1"}
     t = tickers[0]
+    import llamaindex_rag      # here, not at the top: it builds a Gemini client on import
     hits = llamaindex_rag.search(q, t, "li_rank")[:8]
     meter.rank_calls += 1
     excerpts = "\n\n".join(f"[page {h['page']}]\n{h['text']}" for h in hits)
@@ -180,7 +205,10 @@ def light_answer(q: str, meter: base.Meter, light: str = "flash0") -> dict:
     a = rag.verify(rag.Answer.model_validate_json(resp.text).model_dump(), hits)
     if not (a["found"] and a.get("value") is not None):
         return {"escalate": f"{LIGHT_MODELS[light][0]} found no answer in the top passages", "raw": a}
-    unit = "usd_millions" if abs(a["value"]) >= 1e5 else "other"
+    # a count (employees, shares, stores) is not dollars, however big
+    count_q = re.search(r"\b(how many|number of|employees?|headcount|shares outstanding|stores|locations"
+                        r"|restaurants|subscribers|members)\b", q.lower()) and not re.search(r"\$|dollar|how much", q.lower())
+    unit = "usd_millions" if abs(a["value"]) >= 1e5 and not count_q else "other"
     return {"answer_text": f"{a['printed']} ({a['scale']}) [{t} p.{a['page']}]: \"{a.get('quote') or ''}\"",
             "answer_number": a["value"] / 1e6 if unit == "usd_millions" else a["value"], "unit": unit,
             "winner_ticker": None, "value": a["value"], "raw": a,

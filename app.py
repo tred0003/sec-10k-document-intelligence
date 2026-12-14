@@ -247,6 +247,9 @@ def mh_stream(design: str, q: str, qid: str | None = None, review: int = 0):
         except mh_agent.OverBudget as e:
             yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
             yield f"data: {json.dumps({'type': 'done'})}\n\n"
+        except Exception as e:  # noqa: BLE001  (end the stream with a message, not a dropped connection)
+            yield f"data: {json.dumps({'type': 'error', 'error': f'{type(e).__name__}: {e}'})}\n\n"
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -284,6 +287,9 @@ def chat_stream(design: str, sid: str, m: str, memory: str = "summary"):
                 yield f"data: {json.dumps(ev, default=str)}\n\n"
         except mh_agent.OverBudget as e:
             yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+        except Exception as e:  # noqa: BLE001  (end the stream with a message, not a dropped connection)
+            yield f"data: {json.dumps({'type': 'error', 'error': f'{type(e).__name__}: {e}'})}\n\n"
             yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream",

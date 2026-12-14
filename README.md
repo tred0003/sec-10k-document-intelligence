@@ -58,7 +58,10 @@ number (margins, year-over-year change, two-company comparisons), graded against
 The router sends each question to the cheapest path that can answer it. Plain Python over the
 numbers `extract.py` already pulled answered 20 of the 42 for $0 (18 right; both misses were wrong
 extracted numbers). It uses the system's own extraction, not the XBRL answer key, so the grading
-stays honest. Picking the router, on 330 questions about 12 companies held out of training:
+stays honest. The code path hands a question up when it can't be sure: another year, a growth
+question, a variant like gross profit or free cash flow, or a value that was never extracted. The 42
+questions are also in the router's training data, so their routing is partly in-sample; the held-out
+test is below. Picking the router, on 330 questions about 12 companies held out of training:
 
 | Router | Correct route | Too cheap* | API call? |
 |---|---|---|---|
@@ -83,11 +86,9 @@ what people type.
 - *Light model.* On 88 single-company facts: Flash-Lite 77 right at $0.0018, **Flash with thinking
   off 81 at $0.0032** (the router's light path), Flash with thinking 84 at $0.0049.
 - *A reviewer loop, off by default.* Gemini 2.5 Pro scored each answer against the evidence and sent
-  it back for revision below 8/10. On 32 questions run both ways it fixed 0, broke 2 right answers,
-  passed the one wrong answer with 10/10, and cost 2.7×. It reads the same evidence as the agent, so
-  it shares its blind spots.
-
-Total cloud cost including the agent work: about $15.
+  it back for revision below 8/10. On 32 questions run both ways: 31 right without it, 29 with it
+  (a gap within run-to-run noise), it gave the one wrong answer 10/10, and it cost 2.8×. It reads
+  the same evidence as the agent, so it shares its blind spots.
 
 ## How it works
 
@@ -169,14 +170,15 @@ passages don't hold the answer.
 
 ## Tests
 
-`pytest` runs 27 offline tests of the code around the model: the column check (a whole prior-year
+`pytest` runs 47 offline tests of the code around the model: the column check (a whole prior-year
 column that still balances), grounding, the accounting identities, scale, noncontrolling interest,
-the RAG quote check and the scoring rules. They need no Google credentials and run on every push.
+the RAG quote check, the scoring rules, company detection, and when the router's code path must
+hand a question up instead of answering. They need no Google credentials and run on every push.
 I checked that they bite: turning off the column check or the quote check fails them.
 
 ## Running it
 
-Python 3.11+, a Google Cloud project with Document AI, Vertex AI and BigQuery enabled, and
+Python 3.12+, a Google Cloud project with Document AI, Vertex AI and BigQuery enabled, and
 `gcloud auth application-default login`.
 
 ```
